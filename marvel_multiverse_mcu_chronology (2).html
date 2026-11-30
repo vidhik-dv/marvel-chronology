@@ -1,0 +1,2658 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marvel Multiverse & MCU Chronology: The Road to Doomsday</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Orbitron for cosmic/TVA aesthetic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet" />
+  <!-- Font Awesome for crisp icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Orbitron', 'sans-serif'],
+          },
+          colors: {
+            cosmos: {
+              950: '#04060d',
+              900: '#080c1a',
+              800: '#0f162b',
+              700: '#182240',
+            },
+            tva: {
+              gold: '#f59e0b',
+              amber: '#fbbf24',
+            },
+            nexus: {
+              cyan: '#06b6d4',
+              red: '#ef4444',
+              crimson: '#dc2626',
+              purple: '#a855f7',
+              emerald: '#10b981',
+              green: '#22c55e',
+            }
+          },
+          animation: {
+            'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'glow': 'glow 3s ease-in-out infinite alternate',
+          },
+          keyframes: {
+            glow: {
+              '0%': { boxShadow: '0 0 10px rgba(245, 158, 11, 0.25), 0 0 20px rgba(6, 182, 212, 0.15)' },
+              '100%': { boxShadow: '0 0 22px rgba(239, 68, 68, 0.45), 0 0 36px rgba(245, 158, 11, 0.35)' },
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom Cosmic Scrollbar & Glow Effects */
+    body {
+      background-color: #04060d;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(6, 182, 212, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 85% 25%, rgba(239, 68, 68, 0.08) 0%, transparent 42%),
+        radial-gradient(circle at 50% 80%, rgba(245, 158, 11, 0.07) 0%, transparent 48%);
+      color: #f1f5f9;
+      overflow-x: hidden;
+    }
+
+    /* Sacred Timeline Central Spine */
+    .timeline-spine {
+      background: linear-gradient(
+        180deg,
+        #f59e0b 0%,
+        #06b6d4 35%,
+        #a855f7 65%,
+        #22c55e 85%,
+        #ef4444 100%
+      );
+      box-shadow: 0 0 18px rgba(245, 158, 11, 0.55);
+    }
+
+    /* Glassmorphism Cards */
+    .glass-panel {
+      background: rgba(15, 22, 43, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    .glass-panel:hover {
+      border-color: rgba(245, 158, 11, 0.45);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #04060d;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #f59e0b;
+    }
+
+    /* Animated Multiverse SVG Flow */
+    .nexus-flow-line {
+      stroke-dasharray: 8 6;
+      animation: dashFlow 18s linear infinite;
+    }
+    @keyframes dashFlow {
+      to {
+        stroke-dashoffset: -280;
+      }
+    }
+
+    /* Hide scrollbar on horizontal pill bar */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-amber-500/30 selection:text-amber-200">
+
+  <!-- Toast Notification Container (Replaces alert()) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Top Sticky TVA Header -->
+  <header class="sticky top-0 z-40 glass-panel border-b border-amber-500/20 shadow-2xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <!-- Brand & Title -->
+        <div class="flex items-start sm:items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-amber-500 via-red-600 to-emerald-500 p-[2px] shrink-0 shadow-lg shadow-amber-500/20">
+            <div class="w-full h-full bg-cosmos-950 rounded-[10px] flex items-center justify-center">
+              <i class="fa-solid fa-atom text-amber-400 text-xl animate-spin" style="animation-duration: 14s;"></i>
+            </div>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-[10px] font-display tracking-widest uppercase px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30">
+                TVA Sacred Timeline Monitor
+              </span>
+              <span class="text-[10px] font-display tracking-widest uppercase px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                Incursion Alert: Dec 2026
+              </span>
+            </div>
+            <h1 class="font-display text-lg sm:text-2xl font-black tracking-wide bg-gradient-to-r from-amber-200 via-white to-cyan-300 bg-clip-text text-transparent mt-0.5">
+              MARVEL MULTIVERSE & MCU CHRONOLOGY
+            </h1>
+            <p class="text-xs text-slate-400 font-medium tracking-wider uppercase">
+              The Complete Sacred Timeline &amp; Nexus Branches — Road to <span class="text-emerald-400 font-bold">Avengers: Doomsday</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Watched Progress Tracker -->
+        <div class="flex items-center gap-4 bg-cosmos-900/90 border border-slate-800 rounded-2xl px-4 py-2.5 self-start lg:self-auto w-full lg:w-auto justify-between lg:justify-end">
+          <div>
+            <div class="flex items-center justify-between gap-4 text-xs mb-1">
+              <span class="text-slate-400 font-medium"><i class="fa-solid fa-eye text-cyan-400 mr-1.5"></i>Multiverse Progress</span>
+              <span id="progress-text" class="font-display font-bold text-amber-400">0 / 0 (0%)</span>
+            </div>
+            <div class="w-44 sm:w-52 h-2 bg-slate-800 rounded-full overflow-hidden">
+              <div id="progress-bar" class="h-full bg-gradient-to-r from-amber-500 via-cyan-400 to-emerald-400 transition-all duration-500 rounded-full" style="width: 0%"></div>
+            </div>
+          </div>
+          <button id="reset-progress-btn" title="Reset Watched Progress" class="p-2 rounded-xl text-slate-400 hover:text-red-400 hover:bg-red-500/10 transition-colors">
+            <i class="fa-solid fa-rotate-left text-sm"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Controls Bar: View Mode, Doomsday Filter, Search -->
+      <div class="mt-4 pt-3 border-t border-slate-800/80 flex flex-col xl:flex-row items-stretch xl:items-center justify-between gap-3">
+        <!-- View Mode Switcher & Doomsday Toggle -->
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="inline-flex flex-wrap rounded-xl bg-cosmos-950 p-1 border border-slate-800 gap-1">
+            <button id="view-phase-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-amber-500 text-cosmos-950 shadow-md">
+              <i class="fa-solid fa-layer-group mr-1.5"></i>Phase &amp; Universe
+            </button>
+            <button id="view-chrono-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition-all">
+              <i class="fa-solid fa-timeline mr-1.5"></i>In-Universe Chronology
+            </button>
+            <button id="view-release-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition-all">
+              <i class="fa-solid fa-calendar-days mr-1.5"></i>Release Date Order
+            </button>
+          </div>
+
+          <!-- Avengers: Doomsday Essential Toggle -->
+          <button id="doomsday-toggle-btn" class="px-3.5 py-2 rounded-xl text-xs font-bold border transition-all flex items-center gap-2 bg-cosmos-900 text-emerald-300 border-emerald-500/40 hover:bg-emerald-500/15">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+            <i class="fa-solid fa-mask"></i>
+            <span>Avengers: Doomsday Essential</span>
+          </button>
+
+          <!-- Convergence Map Toggle -->
+          <button id="toggle-map-btn" class="px-3.5 py-2 rounded-xl text-xs font-semibold border border-cyan-500/30 bg-cyan-500/10 text-cyan-300 hover:bg-cyan-500/20 transition-all flex items-center gap-1.5">
+            <i class="fa-solid fa-diagram-project"></i>
+            <span>Convergence Map</span>
+          </button>
+        </div>
+
+        <!-- Search Input -->
+        <div class="relative w-full md:w-72">
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+          <input
+            id="search-input"
+            type="text"
+            placeholder="Search movie, hero, Earth-10005, Doom..."
+            class="w-full pl-9 pr-8 py-2 rounded-xl bg-cosmos-950 border border-slate-800 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-amber-500/60 transition-colors"
+          />
+          <button id="clear-search-btn" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white">
+            <i class="fa-solid fa-xmark text-xs"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Universe Filter Pills -->
+      <div id="universe-filters" class="mt-3 flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- Interactive Multiverse Convergence Diagram Banner -->
+    <section id="convergence-banner" class="mb-8 rounded-3xl glass-panel border border-amber-500/30 p-5 sm:p-6 relative overflow-hidden animate-glow">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+        <div>
+          <span class="text-[11px] font-display uppercase tracking-widest text-amber-400 font-bold">
+            <i class="fa-solid fa-circle-nodes mr-1.5"></i>TVA Multiverse Incursion Telemetry
+          </span>
+          <h2 class="font-display text-base sm:text-xl font-bold text-white">
+            How Every Universe Collides in <span class="text-emerald-400">Avengers: Doomsday (2026)</span> &amp; <span class="text-red-400">Secret Wars (2027)</span>
+          </h2>
+        </div>
+        <button id="close-map-btn" class="self-start sm:self-auto text-xs text-slate-400 hover:text-white px-3 py-1.5 rounded-xl bg-slate-800/70">
+          <i class="fa-solid fa-chevron-up mr-1"></i>Hide Map
+        </button>
+      </div>
+
+      <!-- Interactive Convergence Visual Grid & SVG Threads -->
+      <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+        <!-- Left Branches -->
+        <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5 z-10">
+          <button onclick="quickFilterUniverse('Earth-616')" class="text-left p-3 rounded-2xl bg-cosmos-950/90 border border-amber-500/40 hover:border-amber-400 transition-all group">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-display font-bold text-amber-400">EARTH-616 • SACRED TIMELINE</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300">Main MCU</span>
+            </div>
+            <p class="text-xs text-slate-300 mt-1">Avengers, Wakanda, New Avengers (Thunderbolts*), Doctor Strange &amp; <span class="text-amber-200 font-medium">Moon Knight / Rama-Tut lore</span>.</p>
+          </button>
+
+          <button onclick="quickFilterUniverse('Earth-10005')" class="text-left p-3 rounded-2xl bg-cosmos-950/90 border border-cyan-500/40 hover:border-cyan-400 transition-all group">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-display font-bold text-cyan-400">EARTH-10005 • X-MEN &amp; DEADPOOL</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300">Fox Legacy</span>
+            </div>
+            <p class="text-xs text-slate-300 mt-1">Monica Rambeau trapped in X-Mansion (<span class="text-cyan-200">The Marvels</span>), Anchor Being Wade &amp; Logan, Professor X, Magneto, Cyclops &amp; Gambit.</p>
+          </button>
+
+          <button onclick="quickFilterUniverse('Earth-828')" class="text-left p-3 rounded-2xl bg-cosmos-950/90 border border-sky-400/40 hover:border-sky-300 transition-all group">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-display font-bold text-sky-400">EARTH-828 • FANTASTIC FOUR</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300">Retro-60s</span>
+            </div>
+            <p class="text-xs text-slate-300 mt-1">Reed Richards, Sue Storm, Johnny &amp; Ben Grimm bridge directly into Earth-616 orbit in <span class="text-sky-200">Thunderbolts*</span> post-credits &amp; Doctor Doom's arrival.</p>
+          </button>
+        </div>
+
+        <!-- Center SVG Nexus Convergence Core -->
+        <div class="lg:col-span-2 flex flex-col items-center justify-center py-3 relative">
+          <svg class="hidden lg:block absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 200 260" preserveAspectRatio="none">
+            <path d="M 0 35 C 70 35, 70 130, 100 130" stroke="#f59e0b" stroke-width="2.5" fill="none" class="nexus-flow-line" />
+            <path d="M 0 130 L 100 130" stroke="#06b6d4" stroke-width="2.5" fill="none" class="nexus-flow-line" />
+            <path d="M 0 225 C 70 225, 70 130, 100 130" stroke="#38bdf8" stroke-width="2.5" fill="none" class="nexus-flow-line" />
+            <path d="M 200 50 C 130 50, 130 130, 100 130" stroke="#ef4444" stroke-width="2.5" fill="none" class="nexus-flow-line" />
+            <path d="M 200 130 L 100 130" stroke="#a855f7" stroke-width="2.5" fill="none" class="nexus-flow-line" />
+            <path d="M 200 210 C 130 210, 130 130, 100 130" stroke="#10b981" stroke-width="2.5" fill="none" class="nexus-flow-line" />
+          </svg>
+
+          <button onclick="toggleDoomsdayFilter(true)" class="relative z-10 w-28 h-28 rounded-full bg-gradient-to-br from-emerald-600 via-cosmos-900 to-red-600 p-1 shadow-2xl shadow-emerald-500/30 hover:scale-105 transition-transform">
+            <div class="w-full h-full rounded-full bg-cosmos-950 flex flex-col items-center justify-center text-center p-2 border border-emerald-400/50">
+              <i class="fa-solid fa-biohazard text-emerald-400 text-xl mb-1"></i>
+              <span class="font-display text-[10px] font-black text-white leading-tight">DOOMSDAY NEXUS</span>
+              <span class="text-[9px] text-emerald-300 mt-0.5">Click to Filter</span>
+            </div>
+          </button>
+        </div>
+
+        <!-- Right Branches -->
+        <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5 z-10">
+          <button onclick="quickFilterUniverse('Earth-96283')" class="text-left p-3 rounded-2xl bg-cosmos-950/90 border border-red-500/40 hover:border-red-400 transition-all">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-display font-bold text-red-400">EARTH-96283 • TOBEY SPIDER-MAN</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-red-500/20 text-red-300">Raimi-Verse</span>
+            </div>
+            <p class="text-xs text-slate-300 mt-1">Peter-2 ("Friendly Neighborhood") crossed via Strange's spell in <span class="text-red-200">No Way Home</span>; primed for Battleworld &amp; Secret Wars.</p>
+          </button>
+
+          <button onclick="quickFilterUniverse('Earth-120703')" class="text-left p-3 rounded-2xl bg-cosmos-950/90 border border-blue-500/40 hover:border-blue-400 transition-all">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-display font-bold text-blue-400">EARTH-120703 • ANDREW SPIDER-MAN</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-300">Webb-Verse</span>
+            </div>
+            <p class="text-xs text-slate-300 mt-1">Peter-3 ("Amazing") redeemed himself saving MJ; interconnected directly through the Multiverse tear into Secret Wars.</p>
+          </button>
+
+          <button onclick="quickFilterUniverse('Earth-688')" class="text-left p-3 rounded-2xl bg-cosmos-950/90 border border-purple-500/40 hover:border-purple-400 transition-all">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-display font-bold text-purple-400">EARTH-688 • VENOM &amp; KNULL</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-300">SSU Symbiote</span>
+            </div>
+            <p class="text-xs text-slate-300 mt-1">Eddie Brock left a Venom symbiote drop in Earth-616 (<span class="text-purple-200">No Way Home</span>) while Knull awakens in <span class="text-purple-200">The Last Dance</span>.</p>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Active Filter Summary Bar -->
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+      <div class="flex items-center gap-2 text-xs text-slate-400">
+        <span>Showing <strong id="visible-count" class="text-white">0</strong> entries</span>
+        <span id="active-filter-label" class="hidden px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 font-medium"></span>
+      </div>
+      <div id="phase-collapse-controls" class="flex items-center gap-2">
+        <button id="expand-all-btn" class="text-xs px-3 py-1.5 rounded-xl bg-cosmos-800 hover:bg-cosmos-700 text-slate-300 border border-slate-700 transition-colors">
+          Expand All Sections
+        </button>
+        <button id="collapse-all-btn" class="text-xs px-3 py-1.5 rounded-xl bg-cosmos-800 hover:bg-cosmos-700 text-slate-300 border border-slate-700 transition-colors">
+          Collapse All
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Timeline Container -->
+    <div id="timeline-root" class="space-y-8 relative">
+      <!-- Rendered dynamically via JavaScript -->
+    </div>
+
+    <!-- Empty State -->
+    <div id="empty-state" class="hidden text-center py-16 glass-panel rounded-3xl border border-slate-800">
+      <i class="fa-solid fa-compass-drafting text-4xl text-slate-600 mb-3"></i>
+      <h3 class="font-display text-lg font-bold text-slate-200">No Timeline Variants Found</h3>
+      <p class="text-sm text-slate-400 mt-1 max-w-md mx-auto">The TVA could not locate any films or series matching your active universe or search filters.</p>
+      <button onclick="resetAllFilters()" class="mt-4 px-4 py-2 rounded-xl bg-amber-500 text-cosmos-950 font-bold text-xs hover:bg-amber-400 transition-colors">
+        Restore Sacred Timeline
+      </button>
+    </div>
+
+  </main>
+
+  <!-- Detail Modal / Drawer for Any Movie or Series -->
+  <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div id="modal-card" class="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl bg-cosmos-900 border border-amber-500/40 shadow-2xl p-6 sm:p-7 relative">
+      <button id="close-modal-btn" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-800/90 hover:bg-red-500/20 text-slate-300 hover:text-red-400 flex items-center justify-center transition-colors">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div id="modal-content">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="mt-16 border-t border-slate-800/80 py-8 text-center text-xs text-slate-500">
+    <p class="font-display tracking-wider text-slate-400">TIME VARIANCE AUTHORITY • MULTIVERSE ARCHIVE</p>
+    <p class="mt-1">All timelines converge on <span class="text-emerald-400 font-semibold">Avengers: Doomsday (Dec 2026)</span> &amp; <span class="text-red-400 font-semibold">Avengers: Secret Wars (Dec 2027)</span>.</p>
+  </footer>
+
+  <!-- Comprehensive MCU & Multiverse Chronology Application Script -->
+  <script>
+    /**
+     * ============================================================================
+     * MARVEL MULTIVERSE & MCU CHRONOLOGY DATA REPOSITORY
+     * Covers MCU Phases 1-6, Earth-96283 (Tobey), Earth-120703 (Andrew),
+     * Earth-10005 (X-Men & Deadpool), Earth-688 (Venom), Earth-828 (Fantastic Four),
+     * and Moon Knight / Supernatural Corner.
+     * ============================================================================
+     */
+    const UNIVERSES = [
+      { id: 'ALL', label: 'All Universes', badge: 'Multiverse', color: 'amber' },
+      { id: 'Earth-616', label: 'Earth-616 (MCU)', badge: 'Sacred Timeline', color: 'amber' },
+      { id: 'Earth-96283', label: 'Earth-96283 (Tobey Spider-Man)', badge: 'Raimi-Verse', color: 'red' },
+      { id: 'Earth-120703', label: 'Earth-120703 (Andrew Spider-Man)', badge: 'Webb-Verse', color: 'blue' },
+      { id: 'Earth-10005', label: 'Earth-10005 (X-Men & Deadpool)', badge: 'Fox Legacy', color: 'cyan' },
+      { id: 'Earth-688', label: 'Earth-688 (Venom / SSU)', badge: 'Symbiote-Verse', color: 'purple' },
+      { id: 'Earth-828', label: 'Earth-828 (Fantastic Four)', badge: 'FF Retro-60s', color: 'sky' },
+      { id: 'Supernatural', label: 'Moon Knight & Supernatural', badge: 'Khonshu / Gods', color: 'yellow' }
+    ];
+
+    const PHASE_GROUPS = [
+      {
+        id: 'phase-1',
+        title: 'MCU Phase One: The Infinity Saga Begins',
+        subtitle: 'Earth-616 • Assembly of the Original Six Avengers (1943 – 2012)',
+        accent: 'amber',
+        icon: 'fa-shield-halved'
+      },
+      {
+        id: 'phase-2',
+        title: 'MCU Phase Two: Fall of S.H.I.E.L.D. & Cosmic Expansion',
+        subtitle: 'Earth-616 • Infinity Stones Revealed & Age of Ultron (2012 – 2015)',
+        accent: 'amber',
+        icon: 'fa-gem'
+      },
+      {
+        id: 'phase-3',
+        title: 'MCU Phase Three: Civil War & The Infinity War',
+        subtitle: 'Earth-616 • The Blip, Quantum Time Heist & Endgame (2016 – 2024)',
+        accent: 'amber',
+        icon: 'fa-infinity'
+      },
+      {
+        id: 'earth-96283',
+        title: 'Earth-96283: Tobey Maguire Spider-Man Trilogy (Raimi-Verse)',
+        subtitle: 'Multiverse Branch • Peter-2 Origin, Symbiote & Villains Pulled into MCU',
+        accent: 'red',
+        icon: 'fa-spider'
+      },
+      {
+        id: 'earth-120703',
+        title: 'Earth-120703: Andrew Garfield Amazing Spider-Man Duology (Webb-Verse)',
+        subtitle: 'Multiverse Branch • Peter-3, Oscorp & Electro/Lizard Nexus Crossover',
+        accent: 'blue',
+        icon: 'fa-spider'
+      },
+      {
+        id: 'earth-10005',
+        title: 'Earth-10005: Complete Fox X-Men & Deadpool Saga (All 14 Films + X-Men ’97)',
+        subtitle: 'Multiverse Branch • Mutants, Anchor Being Logan & Direct Avengers: Doomsday Cast',
+        accent: 'cyan',
+        icon: 'fa-dna'
+      },
+      {
+        id: 'earth-688',
+        title: 'Earth-688: Sony Venom-Verse (SSU)',
+        subtitle: 'Multiverse Branch • Eddie Brock Symbiote Drop in Earth-616 & Knull Threat',
+        accent: 'purple',
+        icon: 'fa-viruses'
+      },
+      {
+        id: 'phase-4',
+        title: 'MCU Phase Four: The Multiverse Saga & Moon Knight',
+        subtitle: 'Earth-616 & Supernatural • Sacred Timeline Fractures, Kang & Khonshu',
+        accent: 'amber',
+        icon: 'fa-code-branch'
+      },
+      {
+        id: 'phase-5',
+        title: 'MCU Phase Five: Incursions, TVA & The Void',
+        subtitle: 'Earth-616 & Earth-10005 • Anchor Beings, X-Men Bridge & New Avengers',
+        accent: 'cyan',
+        icon: 'fa-bolt'
+      },
+      {
+        id: 'phase-6',
+        title: 'MCU Phase Six: The Doomsday & Secret Wars Era',
+        subtitle: 'Earth-828 + Earth-616 + Earth-10005 • Doctor Doom & Battleworld Convergence',
+        accent: 'emerald',
+        icon: 'fa-crown'
+      }
+    ];
+
+    /**
+     * Master Chronology & Multiverse Entries
+     * chronoOrder: In-universe chronological watching sequence (1943 -> 2029)
+     * releaseISO: Exact YYYY-MM-DD real-world release date for strict Release Date Order sorting
+     */
+    const MARVEL_ENTRIES = [
+      // ==================== PHASE ONE ====================
+      {
+        id: 'cap-1',
+        title: 'Captain America: The First Avenger',
+        chronoOrder: 1,
+        releaseDate: 'July 22, 2011',
+        releaseISO: '2011-07-22',
+        releaseYear: 2011,
+        timelineYear: '1943 – 1945',
+        eraGroup: '1940s • WWII & Origin of Super Soldiers',
+        type: 'Movie',
+        phaseId: 'phase-1',
+        phaseLabel: 'Phase One',
+        universe: 'Earth-616',
+        director: 'Joe Johnston',
+        cast: 'Chris Evans, Hayley Atwell, Sebastian Stan, Hugo Weaving',
+        doomsdayEssential: false,
+        bridgeTag: 'Space Stone (Tesseract) Origin',
+        summary: 'Steve Rogers transforms into Captain America during WWII and battles Red Skull for the Tesseract, ending up frozen in ice for 70 years.',
+        doomsdayConnection: 'Establishes the Super Soldier legacy, Red Skull on Vormir, and the Tesseract that later sparks Loki’s TVA escape.',
+        connectedIds: ['cap-marvel', 'avengers-1', 'loki-s1', 'cap-4']
+      },
+      {
+        id: 'xmen-fc',
+        title: 'X-Men: First Class',
+        chronoOrder: 2,
+        releaseDate: 'June 3, 2011',
+        releaseISO: '2011-06-03',
+        releaseYear: 2011,
+        timelineYear: '1962 (Earth-10005)',
+        eraGroup: '1960s – 1990s • Mutant Origins & Cosmic Pre-Avengers',
+        type: 'Multiverse Film',
+        phaseId: 'earth-10005',
+        phaseLabel: 'Earth-10005 • X-Men Saga (Film 5 of 14)',
+        universe: 'Earth-10005',
+        director: 'Matthew Vaughn',
+        cast: 'James McAvoy, Michael Fassbender, Jennifer Lawrence, Kevin Bacon, Nicholas Hoult',
+        doomsdayEssential: false,
+        bridgeTag: 'Charles Xavier & Erik Lehnsherr Bond',
+        summary: 'During the 1962 Cuban Missile Crisis, Charles Xavier and Erik Lehnsherr unite young mutants before ideological differences split them into Professor X and Magneto.',
+        doomsdayConnection: 'Establishes the foundational mutant ideology, Cerebro, and the Xavier/Magneto brotherhood returning in Avengers: Doomsday.',
+        connectedIds: ['xmen-dofp', 'xmen-origins', 'xmen-1', 'avengers-doomsday']
+      },
+      {
+        id: 'xmen-dofp',
+        title: 'X-Men: Days of Future Past',
+        chronoOrder: 3,
+        releaseDate: 'May 23, 2014',
+        releaseISO: '2014-05-23',
+        releaseYear: 2014,
+        timelineYear: '1973 / 2023 (Earth-10005)',
+        eraGroup: '1960s – 1990s • Mutant Origins & Cosmic Pre-Avengers',
+        type: 'Multiverse Film',
+        phaseId: 'earth-10005',
+        phaseLabel: 'Earth-10005 • X-Men Saga (Film 7 of 14)',
+        universe: 'Earth-10005',
+        director: 'Bryan Singer',
+        cast: 'Hugh Jackman, James McAvoy, Michael Fassbender, Patrick Stewart, Ian McKellen, James Marsden, Evan Peters',
+        doomsdayEssential: true,
+        bridgeTag: 'Earth-10005 Timeline Reset',
+        summary: 'Wolverine’s consciousness is sent back to 1973 to unite young Xavier and Magneto, preventing the Sentinel apocalypse and restoring the X-Mansion.',
+        doomsdayConnection: 'CRITICAL NEXUS: Creates the revised Earth-10005 timeline where Cyclops, Jean, Beast, and Xavier are alive—the exact reality Monica Rambeau lands in during The Marvels.',
+        connectedIds: ['xmen-fc', 'xmen-apocalypse', 'xmen-1', 'the-marvels', 'avengers-doomsday']
+      },
+      {
+        id: 'xmen-origins',
+        title: 'X-Men Origins: Wolverine',
+        chronoOrder: 4,
+        releaseDate: 'May 1, 2009',
+        releaseISO: '2009-05-01',
+        releaseYear: 2009,
+        timelineYear: '1979 (Earth-10005)',
+        eraGroup: '1960s – 1990s • Mutant Origins & Cosmic Pre-Avengers',
+        type: 'Multiverse Film',
+        phaseId: 'earth-10005',
+        phaseLabel: 'Earth-10005 • X-Men Saga (Film 4 of 14)',
+        universe: 'Earth-10005',
+        director: 'Gavin Hood',
+        cast: 'Hugh Jackman, Liev Schreiber, Ryan Reynolds, Danny Huston, Taylor Kitsch',
+        doomsdayEssential: false,
+        bridgeTag: 'Weapon X Adamantium & First Wade Wilson',
+        summary: 'Logan and Victor Creed’s brotherhood fractures under William Stryker’s Weapon X program, bonding Adamantium to Wolverine’s skeleton and introducing an early Wade Wilson.',
+        doomsdayConnection: 'The infamous "Weapon XI" Wade Wilson variant from this film is directly pruned by Deadpool using Cable’s time-slider in Deadpool 2.',
+        connectedIds: ['xmen-fc', 'xmen-1', 'deadpool-2', 'deadpool-wolverine']
+      },
+      {
+        id: 'xmen-apocalypse',
+        title: 'X-Men: Apocalypse',
+        chronoOrder: 5,
+        releaseDate: 'May 27, 2016',
+        releaseISO: '2016-05-27',
+        releaseYear: 2016,
+        timelineYear: '1983 (Earth-10005)',
+        eraGroup: '1960s – 1990s • Mutant Origins & Cosmic Pre-Avengers',
+        type: 'Multiverse Film',
+        phaseId: 'earth-10005',
+        phaseLabel: 'Earth-10005 • X-Men Saga (Film 9 of 14)',
+        universe: 'Earth-10005',
+        director: 'Bryan Singer',
+        cast: 'James McAvoy, Michael Fassbender, Oscar Isaac, Jennifer Lawrence, Sophie Turner, Tye Sheridan',
+        doomsdayEssential: false,
+        bridgeTag: 'En Sabah Nur & Weapon X Wolverine Escape',
+        summary: 'Ancient mutant En Sabah Nur awakens in 1983 Cairo and recruits Magneto as one of his Four Horsemen while young Cyclops, Jean Grey, and Nightcrawler form a new X-Men team.',
+        doomsdayConnection: 'Features Oscar Isaac as Apocalypse (before his MCU debut as Moon Knight) and shows Logan’s feral escape from Alkali Lake.',
+        connectedIds: ['xmen-dofp', 'dark-phoenix', 'moon-knight']
+      },
+      {
+        id: 'dark-phoenix',
+        title: 'Dark Phoenix',
+        chronoOrder: 6,
+        releaseDate: 'June 7, 2019',
+        releaseISO: '2019-06-07',
+        releaseYear: 2019,
+        timelineYear: '1992 (Earth-10005)',
+        eraGroup: '1960s – 1990s • Mutant Origins & Cosmic Pre-Avengers',
+        type: 'Multiverse Film',
+        phaseId: 'earth-10005',
+        phaseLabel: 'Earth-10005 • X-Men Saga (Film 12 of 14)',
+        universe: 'Earth-10005',
+        director: 'Simon Kinberg',
+        cast: 'Sophie Turner, James McAvoy, Michael Fassbender, Jennifer Lawrence, Jessica Chastain, Nicholas Hoult',
+        doomsdayEssential: false,
+        bridgeTag: 'Cosmic Phoenix Force & Xavier School Renamed',
+        summary: 'During a 1992 space shuttle rescue, Jean Grey absorbs a cosmic solar flare that awakens the Phoenix Force, fracturing the X-Men and prompting Hank McCoy to take over the school.',
+        doomsdayConnection: 'Establishes Hank McCoy (Beast) as headmaster of the Jean Grey School—leading directly to Kelsey Grammer’s Beast in The Marvels and Doomsday.',
+        connectedIds: ['xmen-apocalypse', 'xmen-1', 'the-marvels']
+      },
+      {
+        id: 'cap-marvel',
+        title: 'Captain Marvel',
+        chronoOrder: 7,
+        releaseDate: 'March 8, 2019',
+        releaseISO: '2019-03-08',
+        releaseYear: 2019,
+        timelineYear: '1995 (Earth-616)',
+        eraGroup: '1960s – 1990s • Mutant Origins & Cosmic Pre-Avengers',
+        type: 'Movie',
+        phaseId: 'phase-3',
+        phaseLabel: 'Phase Three',
+        universe: 'Earth-616',
+        director: 'Anna Boden & Ryan Fleck',
+        cast: 'Brie Larson, Samuel L. Jackson, Lashana Lynch, Teyonah Parris, Ben Mendelsohn',
+        doomsdayEssential: false,
+        bridgeTag: 'Introduces Monica & Maria Rambeau',
+        summary: 'Carol Danvers unlocks her cosmic binary powers in 1995, inspiring Nick Fury to launch the Avengers Initiative and introducing young Monica Rambeau.',
+        doomsdayConnection: 'Introduces Monica Rambeau and Maria Rambeau (whose Earth-10005 variant is Binary alongside Beast in The Marvels).',
+        connectedIds: ['cap-1', 'avengers-1', 'wandavision', 'the-marvels']
+      },
+      {
+        id: 'xmen-97',
+        title: "X-Men '97",
+        chronoOrder: 8,
+        releaseDate: 'March 20, 2024',
+        releaseISO: '2024-03-20',
+        releaseYear: 2024,
+        timelineYear: '1997 (Earth-92131)',
+        eraGroup: '1960s – 1990s • Mutant Origins & Cosmic Pre-Avengers',
+        type: 'Animated Series',
+        phaseId: 'earth-10005',
+        phaseLabel: 'Earth-92131 • Marvel Animation Multiverse',
+        universe: 'Earth-10005',
+        director: 'Jake Castorena',
+        cast: 'Ray Chase, Jennifer Hale, Alison Sealy-Smith, Matthew Waterson, Lenore Zann',
+        doomsdayEssential: false,
+        bridgeTag: 'Time-Displaced X-Men & Apocalypse / Rama-Tut',
+        summary: 'Picking up after X-Men: The Animated Series, the X-Men face Bastion’s Prime Sentinels before Asteroid M’s explosion scatters them across 3000 BC Egypt and 3960 AD.',
+        doomsdayConnection: 'Reintroduces classic X-Men iconography to Marvel Studios and links En Sabah Nur (Apocalypse) with Ancient Egypt.',
+        connectedIds: ['xmen-1', 'xmen-apocalypse', 'moon-knight']
+      },
+      {
+        id: 'xmen-1',
+        title: 'X-Men',
+        chronoOrder: 9,
+        releaseDate: 'July 14, 2000',
+        releaseISO: '2000-07-14',
+        releaseYear: 2000,
+        timelineYear: '2000 (Earth-10005)',
+        eraGroup: '2000s • Dawn of Modern Marvel Cinema',
+        type: 'Multiverse Film',
+        phaseId: 'earth-10005',
+        phaseLabel: 'Earth-10005 • X-Men Saga (Film 1 of 14)',
+        universe: 'Earth-10005',
+        director: 'Bryan Singer',
+        cast: 'Hugh Jackman, Patrick Stewart, Ian McKellen, James Marsden, Famke Janssen, Rebecca Romijn, Halle Berry',
+        doomsdayEssential: true,
+        bridgeTag: 'Classic X-Men Lineup Returns in Doomsday',
+        summary: 'The film that launched the modern superhero era: Wolverine and Rogue join Professor X’s X-Men as Magneto plots to mutate world leaders on Liberty Island.',
+        doomsdayConnection: 'DOOMSDAY CAST LINK: Patrick Stewart (Professor X), Ian McKellen (Magneto), James Marsden (Cyclops), and Rebecca Romijn (Mystique) officially return in Avengers: Doomsday.',
+        connectedIds: ['xmen-2', 'xmen-dofp', 'deadpool-wolverine', 'avengers-doomsday']
+      },
+      {
+        id: 'raimi-sm1',
+        title: 'Spider-Man',
+        chronoOrder: 10,
+        releaseDate: 'May 3, 2002',
+        releaseISO: '2002-05-03',
+        releaseYear: 2002,
+        timelineYear: '2002 (Earth-96283)',
+        eraGroup: '2000s • Dawn of Modern Marvel Cinema',
+        type: 'Multiverse Film',
+        phaseId: 'earth-96283',
+        phaseLabel: 'Earth-96283 • Tobey Spider-Man (1 of 3)',
+        universe: 'Earth-96283',
+        director: 'Sam Raimi',
+        cast: 'Tobey Maguire, Willem Dafoe, Kirsten Dunst, James Franco',
+        doomsdayEssential: false,
+        bridgeTag: 'Peter-2 & Green Goblin Origin',
+        summary: 'Bitten by a genetically altered spider, Peter Parker learns "with great power comes great responsibility" and battles Norman Osborn’s Green Goblin.',
+        doomsdayConnection: 'Norman Osborn is pulled directly from his final battle in this film into Earth-616 during Spider-Man: No Way Home.',
+        connectedIds: ['raimi-sm2', 'no-way-home', 'secret-wars']
+      },
+      {
+        id: 'xmen-2',
+        title: 'X2: X-Men United',
+        chronoOrder: 11,
+        releaseDate: 'May 2, 2003',
+        releaseISO: '2003-05-02',
+        releaseYear: 2003,
+        timelineYear: '2003 (Earth-10005)',
+        eraGroup: '2000s • Dawn of Modern Marvel Cinema',
+        type: 'Multiverse Film',
+        phaseId: 'earth-10005',
+        phaseLabel: 'Earth-10005 • X-Men Saga (Film 2 of 14)',
+        universe: 'Earth-10005',
+        director: 'Bryan Singer',
+        cast: 'Hugh Jackman, Patrick Stewart, Ian McKellen, Alan Cumming, Brian Cox, Famke Janssen',
+        doomsdayEssential: true,
+        bridgeTag: 'Nightcrawler (Alan Cumming) Returns in Doomsday',
+        summary: 'The X-Men and Magneto form an uneasy alliance to stop Colonel William Stryker from using Dark Cerebro to wipe out all mutants at Alkali Lake.',
+        doomsdayConnection: 'DOOMSDAY CAST LINK: Introduces Alan Cumming’s Nightcrawler, who officially returns alongside the classic X-Men in Avengers: Doomsday.',
+        connectedIds: ['xmen-1', 'xmen-3', 'avengers-doomsday']
+      },
+      {
+        id: 'raimi-sm2',
+        title: 'Spider-Man 2',
+        chronoOrder: 12,
+        releaseDate: 'June 30, 2004',
+        releaseISO: '2004-06-30',
+        releaseYear: 2004,
+        timelineYear: '2004 (Earth-96283)',
+        eraGroup: '2000s • Dawn of Modern Marvel Cinema',
+        type: 'Multiverse Film',
+        phaseId: 'earth-96283',
+        phaseLabel: 'Earth-96283 • Tobey Spider-Man (2 of 3)',
+        universe: 'Earth-96283',
+        director: 'Sam Raimi',
+        cast: 'Tobey Maguire, Alfred Molina, Kirsten Dunst, Rosemary Harris',
+        doomsdayEssential: false,
+        bridgeTag: 'Doc Ock Fusion Reactor Nexus',
+        summary: 'Peter Parker struggles with his double life while Dr. Otto Octavius is corrupted by his mechanical tentacles and tritium fusion reactor.',
+        doomsdayConnection: 'Doc Ock is transported into Earth-616 moments before drowning his fusion reactor in the Hudson River.',
+        connectedIds: ['raimi-sm1', 'raimi-sm3', 'no-way-home', 'secret-wars']
+      },
+      {
+        id: 'xmen-3',
+        title: 'X-Men: The Last Stand',
+        chronoOrder: 13,
+        releaseDate: 'May 26, 2006',
+        releaseISO: '2006-05-26',
+        releaseYear: 2006,
+        timelineYear: '2006 (Earth-10005)',
+        eraGroup: '2000s • Dawn of Modern Marvel Cinema',
+        type: 'Multiverse Film',
+        phaseId: 'earth-10005',
+        phaseLabel: 'Earth-10005 • X-Men Saga (Film 3 of 14)',
+        universe: 'Earth-10005',
+        director: 'Brett Ratner',
+        cast: 'Hugh Jackman, Kelsey Grammer, Halle Berry, Ian McKellen, Elliot Page, Vinnie Jones',
+        doomsdayEssential: true,
+        bridgeTag: 'Kelsey Grammer’s Beast Returns in Doomsday',
+        summary: 'Worthington Labs’ "mutant cure" sparks war between Magneto’s Brotherhood and the X-Men as Jean Grey unleashes the Dark Phoenix.',
+        doomsdayConnection: 'DOOMSDAY CAST LINK: Introduces Kelsey Grammer’s Hank McCoy / Beast, who appears in The Marvels post-credits scene and Avengers: Doomsday.',
+        connectedIds: ['xmen-2', 'the-wolverine', 'the-marvels', 'avengers-doomsday']
+      },
+      {
+        id: 'raimi-sm3',
+        title: 'Spider-Man 3',
+        chronoOrder: 14,
+        releaseDate: 'May 4, 2007',
+        releaseISO: '2007-05-04',
+        releaseYear: 2007,
+        timelineYear: '2007 (Earth-96283)',
+        eraGroup: '2000s • Dawn of Modern Marvel Cinema',
+        type: 'Multiverse Film',
+        phaseId: 'earth-96283',
+        phaseLabel: 'Earth-96283 • Tobey Spider-Man (3 of 3)',
+        universe: 'Earth-96283',
+        director: 'Sam Raimi',
+        cast: 'Tobey Maguire, Thomas Haden Church, Topher Grace, Kirsten Dunst, James Franco',
+        doomsdayEssential: false,
+        bridgeTag: 'Sandman & First Multiverse Symbiote',
+        summary: 'Peter bonds with an alien black symbiote while facing Flint Marko (Sandman) and Eddie Brock (Venom).',
+        doomsdayConnection: 'Brings Sandman and Tobey Maguire’s seasoned Peter-2 into the MCU Multiverse, setting up Secret Wars.',
+        connectedIds: ['raimi-sm2', 'no-way-home', 'secret-wars']
+      },
+      {
+        id: 'iron-man-1',
+        title: 'Iron Man',
+        chronoOrder: 15,
+        releaseDate: 'May 2, 2008',
+        releaseISO: '2008-05-02',
+        releaseYear: 2008,
+        timelineYear: '2010 (Earth-616)',
+        eraGroup: '2010 – 2015 • Rise of the Avengers & New Spider-Man',
+        type: 'Movie',
+        phaseId: 'phase-1',
+        phaseLabel: 'Phase One',
+        universe: 'Earth-616',
+        director: 'Jon Favreau',
+        cast: 'Robert Downey Jr., Gwyneth Paltrow, Jeff Bridges, Terrence Howard',
+        doomsdayEssential: true,
+        bridgeTag: 'Robert Downey Jr. Legacy Nexus',
+        summary: 'Billionaire genius Tony Stark builds a powered suit of armor in captivity and publicly declares himself Iron Man, launching the MCU.',
+        doomsdayConnection: 'CRITICAL NEXUS: Robert Downey Jr.’s iconic face as Tony Stark carries profound emotional weight when RDJ returns in the MCU as Victor von Doom in Avengers: Doomsday.',
+        connectedIds: ['iron-man-2', 'avengers-1', 'endgame', 'avengers-doomsday']
+      },
+      {
+        id: 'iron-man-2',
+        title: 'Iron Man 2',
+        chronoOrder: 16,
+        releaseDate: 'May 7, 2010',
+        releaseISO: '2010-05-07',
+        releaseYear: 2010,
+        timelineYear: '2011 (Earth-616)',
+        eraGroup: '2010 – 2015 • Rise of the Avengers & New Spider-Man',
+        type: 'Movie',
+        phaseId: 'phase-1',
+        phaseLabel: 'Phase One',
+        universe: 'Earth-616',
+        director: 'Jon Favreau',
+        cast: 'Robert Downey Jr., Scarlett Johansson, Don Cheadle, Mickey Rourke',
+        doomsdayEssential: false,
+        bridgeTag: 'Black Widow & War Machine Debut',
+        summary: 'Tony Stark faces palladium poisoning, Ivan Vanko, and Justin Hammer while S.H.I.E.L.D. evaluates him for the Avengers.',
+        doomsdayConnection: 'Introduces Natasha Romanoff and James Rhodes to the Avengers core.',
+        connectedIds: ['iron-man-1', 'hulk-2008', 'thor-1', 'avengers-1']
+      },
+      {
+        id: 'hulk-2008',
+        title: 'The Incredible Hulk',
+        chronoOrder: 17,
+        releaseDate: 'June 13, 2008',
+        releaseISO: '2008-06-13',
+        releaseYear: 2008,
+        timelineYear: '2011 (Earth-616)',
+        eraGroup: '2010 – 2015 • Rise of the Avengers & New Spider-Man',
+        type: 'Movie',
+        phaseId: 'phase-1',
+        phaseLabel: 'Phase One',
+        universe: 'Earth-616',
+        director: 'Louis Leterrier',
+        cast: 'Edward Norton, Liv Tyler, Tim Roth, William Hurt, Tim Blake Nelson',
+        doomsdayEssential: false,
+        bridgeTag: 'Thaddeus Ross & The Leader Setup',
+        summary: 'Bruce Banner searches for a cure for his gamma radiation while pursued by General Thaddeus Ross and Emil Blonsky.',
+        doomsdayConnection: 'Directly sets up Samuel Sterns (The Leader) and Thaddeus Ross (Red Hulk) for Captain America: Brave New World.',
+        connectedIds: ['iron-man-2', 'avengers-1', 'cap-4']
+      },
+      {
+        id: 'thor-1',
+        title: 'Thor',
+        chronoOrder: 18,
+        releaseDate: 'May 6, 2011',
+        releaseISO: '2011-05-06',
+        releaseYear: 2011,
+        timelineYear: '2011 (Earth-616)',
+        eraGroup: '2010 – 2015 • Rise of the Avengers & New Spider-Man',
+        type: 'Movie',
+        phaseId: 'phase-1',
+        phaseLabel: 'Phase One',
+        universe: 'Earth-616',
+        director: 'Kenneth Branagh',
+        cast: 'Chris Hemsworth, Tom Hiddleston, Natalie Portman, Anthony Hopkins',
+        doomsdayEssential: false,
+        bridgeTag: 'Loki’s Fall into the Cosmos',
+        summary: 'Banished to Earth by Odin, Thor learns humility while his adoptive brother Loki discovers his Frost Giant heritage.',
+        doomsdayConnection: 'Introduces Thor and Loki, whose multiverse destiny culminates at the End of Time in Loki Season 2 and Doomsday.',
+        connectedIds: ['iron-man-2', 'avengers-1', 'thor-2', 'loki-s1']
+      },
+      {
+        id: 'avengers-1',
+        title: 'The Avengers',
+        chronoOrder: 19,
+        releaseDate: 'May 4, 2012',
+        releaseISO: '2012-05-04',
+        releaseYear: 2012,
+        timelineYear: '2012 (Earth-616)',
+        eraGroup: '2010 – 2015 • Rise of the Avengers & New Spider-Man',
+        type: 'Movie',
+        phaseId: 'phase-1',
+        phaseLabel: 'Phase One',
+        universe: 'Earth-616',
+        director: 'Joss Whedon',
+        cast: 'Robert Downey Jr., Chris Evans, Scarlett Johansson, Chris Hemsworth, Mark Ruffalo, Jeremy Renner, Tom Hiddleston',
+        doomsdayEssential: true,
+        bridgeTag: '2012 Time Heist Branch Point',
+        summary: 'Earth’s Mightiest Heroes assemble in New York to stop Loki and Thanos’s Chitauri invasion.',
+        doomsdayConnection: 'The 2012 Battle of New York is the exact divergence point where Loki steals the Tesseract in Endgame, creating the Loki variant who becomes God of Stories.',
+        connectedIds: ['iron-man-1', 'thor-1', 'endgame', 'loki-s1', 'avengers-doomsday']
+      },
+      {
+        id: 'webb-tasm1',
+        title: 'The Amazing Spider-Man',
+        chronoOrder: 20,
+        releaseDate: 'July 3, 2012',
+        releaseISO: '2012-07-03',
+        releaseYear: 2012,
+        timelineYear: '2012 (Earth-120703)',
+        eraGroup: '2010 – 2015 • Rise of the Avengers & New Spider-Man',
+        type: 'Multiverse Film',
+        phaseId: 'earth-120703',
+        phaseLabel: 'Earth-120703 • Andrew Spider-Man (1 of 2)',
+        universe: 'Earth-120703',
+        director: 'Marc Webb',
+        cast: 'Andrew Garfield, Emma Stone, Rhys Ifans, Denis Leary',
+        doomsdayEssential: false,
+        bridgeTag: 'Peter-3 & The Lizard Origin',
+        summary: 'Peter Parker uncovers his parents’ Oscorp research and battles Dr. Curt Connors after his transformation into The Lizard.',
+        doomsdayConnection: 'Connects Curt Connors and Andrew Garfield’s Peter-3 directly into Earth-616 via No Way Home.',
+        connectedIds: ['webb-tasm2', 'no-way-home', 'secret-wars']
+      },
+      {
+        id: 'iron-man-3',
+        title: 'Iron Man 3',
+        chronoOrder: 21,
+        releaseDate: 'May 3, 2013',
+        releaseISO: '2013-05-03',
+        releaseYear: 2013,
+        timelineYear: '2012 – 2013 (Earth-616)',
+        eraGroup: '2010 – 2015 • Rise of the Avengers & New Spider-Man',
+        type: 'Movie',
+        phaseId: 'phase-2',
+        phaseLabel: 'Phase Two',
+        universe: 'Earth-616',
+        director: 'Shane Black',
+        cast: 'Robert Downey Jr., Gwyneth Paltrow, Guy Pearce, Ben Kingsley',
+        doomsdayEssential: false,
+        bridgeTag: 'Tony’s Cosmic PTSD',
+        summary: 'Haunted by the Battle of New York, Tony Stark confronts Aldrich Killian and the Extremis threat.',
+        doomsdayConnection: 'Deepens Tony Stark’s obsession with putting "a suit of armor around the world"—a mindset twisted by Victor von Doom.',
+        connectedIds: ['avengers-1', 'ultron', 'shang-chi']
+      },
+      {
+        id: 'the-wolverine',
+        title: 'The Wolverine',
+        chronoOrder: 22,
+        releaseDate: 'July 26, 2013',
+        releaseISO: '2013-07-26',
+        releaseYear: 2013,
+        timelineYear: '2013 (Earth-10005)',
+        eraGroup: '2010 – 2015 • Rise of the Avengers & New Spider-Man',
+        type: 'Multiverse Film',
+        phaseId: 'earth-10005',
+        phaseLabel: 'Earth-10005 • X-Men Saga (Film 6 of 14)',
+        universe: 'Earth-10005',
+        director: 'James Mangold',
+        cast: 'Hugh Jackman, Tao Okamoto, Rila Fukushima, Hiroyuki Sanada, Svetlana Khodchenkova',
+        doomsdayEssential: false,
+        bridgeTag: 'Post-Credits Sentinel Warning & Days of Future Past Link',
+        summary: 'Haunted by Jean Grey’s death after X-Men: The Last Stand, Logan travels to Japan to bid farewell to an old acquaintance and battles the Silver Samurai.',
+        doomsdayConnection: 'In the mid-credits scene, Professor X and Magneto recruit Logan at an airport to stop Trask’s Sentinels—leading straight into Days of Future Past.',
+        connectedIds: ['xmen-3', 'xmen-dofp', 'logan-2017']
+      },
+      {
+        id: 'thor-2',
+        title: 'Thor: The Dark World',
+        chronoOrder: 23,
+        releaseDate: 'November 8, 2013',
+        releaseISO: '2013-11-08',
+        releaseYear: 2013,
+        timelineYear: '2013 (Earth-616)',
+        eraGroup: '2010 – 2015 • Rise of the Avengers & New Spider-Man',
+        type: 'Movie',
+        phaseId: 'phase-2',
+        phaseLabel: 'Phase Two',
+        universe: 'Earth-616',
+        director: 'Alan Taylor',
+        cast: 'Chris Hemsworth, Natalie Portman, Tom Hiddleston, Christopher Eccleston',
+        doomsdayEssential: false,
+        bridgeTag: 'Reality Stone (Aether) & Convergence',
+        summary: 'Thor teams up with Loki to stop Malekith from using the Reality Stone during the Nine Realms Convergence.',
+        doomsdayConnection: 'Introduces the Reality Stone and dimensional convergence events.',
+        connectedIds: ['thor-1', 'gotg-1', 'endgame']
+      },
+      {
+        id: 'cap-2',
+        title: 'Captain America: The Winter Soldier',
+        chronoOrder: 24,
+        releaseDate: 'April 4, 2014',
+        releaseISO: '2014-04-04',
+        releaseYear: 2014,
+        timelineYear: '2014 (Earth-616)',
+        eraGroup: '2010 – 2015 • Rise of the Avengers & New Spider-Man',
+        type: 'Movie',
+        phaseId: 'phase-2',
+        phaseLabel: 'Phase Two',
+        universe: 'Earth-616',
+        director: 'Anthony & Joe Russo',
+        cast: 'Chris Evans, Scarlett Johansson, Sebastian Stan, Anthony Mackie',
+        doomsdayEssential: false,
+        bridgeTag: 'Russo Brothers Debut & Sam Wilson',
+        summary: 'Steve Rogers uncovers Hydra’s infiltration of S.H.I.E.L.D. and battles his brainwashed best friend, Bucky Barnes.',
+        doomsdayConnection: 'Directed by the Russo Brothers (directors of Avengers: Doomsday & Secret Wars) and introduces Sam Wilson (future Captain America).',
+        connectedIds: ['cap-1', 'ultron', 'civil-war', 'falcon-ws', 'cap-4']
+      },
+      {
+        id: 'webb-tasm2',
+        title: 'The Amazing Spider-Man 2',
+        chronoOrder: 25,
+        releaseDate: 'May 2, 2014',
+        releaseISO: '2014-05-02',
+        releaseYear: 2014,
+        timelineYear: '2014 (Earth-120703)',
+        eraGroup: '2010 – 2015 • Rise of the Avengers & New Spider-Man',
+        type: 'Multiverse Film',
+        phaseId: 'earth-120703',
+        phaseLabel: 'Earth-120703 • Andrew Spider-Man (2 of 2)',
+        universe: 'Earth-120703',
+        director: 'Marc Webb',
+        cast: 'Andrew Garfield, Emma Stone, Jamie Foxx, Dane DeHaan',
+        doomsdayEssential: false,
+        bridgeTag: 'Electro & Gwen Stacy Tragedy',
+        summary: 'Spider-Man battles Max Dillon (Electro) and Harry Osborn, suffering the tragic loss of Gwen Stacy at the clock tower.',
+        doomsdayConnection: 'Electro is pulled into Earth-616 while absorbing Oscorp’s power grid, and Peter-3 redeems his grief by saving MJ in No Way Home.',
+        connectedIds: ['webb-tasm1', 'no-way-home', 'secret-wars']
+      },
+      {
+        id: 'gotg-1',
+        title: 'Guardians of the Galaxy',
+        chronoOrder: 26,
+        releaseDate: 'August 1, 2014',
+        releaseISO: '2014-08-01',
+        releaseYear: 2014,
+        timelineYear: '2014 (Earth-616)',
+        eraGroup: '2010 – 2015 • Rise of the Avengers & New Spider-Man',
+        type: 'Movie',
+        phaseId: 'phase-2',
+        phaseLabel: 'Phase Two',
+        universe: 'Earth-616',
+        director: 'James Gunn',
+        cast: 'Chris Pratt, Zoe Saldaña, Dave Bautista, Bradley Cooper, Vin Diesel',
+        doomsdayEssential: false,
+        bridgeTag: 'Power Stone & Thanos Lore',
+        summary: 'A band of cosmic misfits led by Peter Quill unite to protect the Power Stone from Ronan the Accuser.',
+        doomsdayConnection: 'Expands the cosmic MCU and introduces Nebula, Gamora, and Rocket.',
+        connectedIds: ['gotg-2', 'infinity-war']
+      },
+      {
+        id: 'gotg-2',
+        title: 'Guardians of the Galaxy Vol. 2',
+        chronoOrder: 27,
+        releaseDate: 'May 5, 2017',
+        releaseISO: '2017-05-05',
+        releaseYear: 2017,
+        timelineYear: '2014 (Earth-616)',
+        eraGroup: '2010 – 2015 • Rise of the Avengers & New Spider-Man',
+        type: 'Movie',
+        phaseId: 'phase-3',
+        phaseLabel: 'Phase Three',
+        universe: 'Earth-616',
+        director: 'James Gunn',
+        cast: 'Chris Pratt, Zoe Saldaña, Kurt Russell, Karen Gillan, Pom Klementieff',
+        doomsdayEssential: false,
+        bridgeTag: 'Celestial Genetics & Mantis',
+        summary: 'The Guardians unravel the mystery of Peter Quill’s Celestial father, Ego, while welcoming Mantis.',
+        doomsdayConnection: 'Establishes Celestial heritage on Earth-616 prior to Eternals.',
+        connectedIds: ['gotg-1', 'infinity-war', 'gotg-3']
+      },
+      {
+        id: 'ultron',
+        title: 'Avengers: Age of Ultron',
+        chronoOrder: 28,
+        releaseDate: 'May 1, 2015',
+        releaseISO: '2015-05-01',
+        releaseYear: 2015,
+        timelineYear: '2015 (Earth-616)',
+        eraGroup: '2010 – 2015 • Rise of the Avengers & New Spider-Man',
+        type: 'Movie',
+        phaseId: 'phase-2',
+        phaseLabel: 'Phase Two',
+        universe: 'Earth-616',
+        director: 'Joss Whedon',
+        cast: 'Robert Downey Jr., Chris Evans, Elizabeth Olsen, Paul Bettany, James Spader',
+        doomsdayEssential: false,
+        bridgeTag: 'Wanda Maximoff & Vision Debut',
+        summary: 'Tony Stark’s peacekeeping AI Ultron turns rogue in Sokovia, while Wanda Maximoff and Vision join the Avengers.',
+        doomsdayConnection: 'Introduces Wanda Maximoff (future Scarlet Witch) and Vibranium-rich Wakanda.',
+        connectedIds: ['iron-man-3', 'civil-war', 'wandavision', 'multiverse-of-madness']
+      },
+      {
+        id: 'ant-man-1',
+        title: 'Ant-Man',
+        chronoOrder: 29,
+        releaseDate: 'July 17, 2015',
+        releaseISO: '2015-07-17',
+        releaseYear: 2015,
+        timelineYear: '2015 (Earth-616)',
+        eraGroup: '2010 – 2015 • Rise of the Avengers & New Spider-Man',
+        type: 'Movie',
+        phaseId: 'phase-2',
+        phaseLabel: 'Phase Two',
+        universe: 'Earth-616',
+        director: 'Peyton Reed',
+        cast: 'Paul Rudd, Evangeline Lilly, Michael Douglas, Corey Stoll',
+        doomsdayEssential: false,
+        bridgeTag: 'Quantum Realm Discovery',
+        summary: 'Master thief Scott Lang dons Hank Pym’s shrinking suit and enters the subatomic Quantum Realm.',
+        doomsdayConnection: 'Unlocks the Quantum Realm—the foundation for Endgame time travel and Quantumania.',
+        connectedIds: ['civil-war', 'ant-man-2', 'endgame', 'quantumania']
+      },
+
+      // ==================== PHASE THREE & 2016–2018 MULTIVERSE ====================
+      {
+        id: 'deadpool-1',
+        title: 'Deadpool',
+        chronoOrder: 30,
+        releaseDate: 'February 12, 2016',
+        releaseISO: '2016-02-12',
+        releaseYear: 2016,
+        timelineYear: '2016 (Earth-10005)',
+        eraGroup: '2016 – 2018 • Civil War, Deadpool, Venom & Infinity War',
+        type: 'Multiverse Film',
+        phaseId: 'earth-10005',
+        phaseLabel: 'Earth-10005 • X-Men Saga (Film 8 of 14)',
+        universe: 'Earth-10005',
+        director: 'Tim Miller',
+        cast: 'Ryan Reynolds, Morena Baccarin, Ed Skrein, Stefan Kapičić, Brianna Hildebrand',
+        doomsdayEssential: false,
+        bridgeTag: 'Wade Wilson Enters Earth-10005',
+        summary: 'Mercenary Wade Wilson survives a rogue experiment that leaves him scarred with accelerated healing and fourth-wall-breaking wit.',
+        doomsdayConnection: 'Establishes Wade Wilson, Colossus, and Negasonic Teenage Warhead inside Earth-10005’s X-Men universe.',
+        connectedIds: ['xmen-dofp', 'deadpool-2', 'deadpool-wolverine']
+      },
+      {
+        id: 'civil-war',
+        title: 'Captain America: Civil War',
+        chronoOrder: 31,
+        releaseDate: 'May 6, 2016',
+        releaseISO: '2016-05-06',
+        releaseYear: 2016,
+        timelineYear: '2016 (Earth-616)',
+        eraGroup: '2016 – 2018 • Civil War, Deadpool, Venom & Infinity War',
+        type: 'Movie',
+        phaseId: 'phase-3',
+        phaseLabel: 'Phase Three',
+        universe: 'Earth-616',
+        director: 'Anthony & Joe Russo',
+        cast: 'Chris Evans, Robert Downey Jr., Chadwick Boseman, Tom Holland, Sebastian Stan',
+        doomsdayEssential: false,
+        bridgeTag: 'Black Panther & MCU Spider-Man Debut',
+        summary: 'The Sokovia Accords fracture the Avengers into opposing factions led by Captain America and Iron Man.',
+        doomsdayConnection: 'Introduces Earth-616 Peter Parker and Wakanda’s T’Challa, Shuri, and M’Baku (key Doomsday allies).',
+        connectedIds: ['cap-2', 'black-widow', 'black-panther', 'spider-man-hc', 'infinity-war']
+      },
+      {
+        id: 'black-widow',
+        title: 'Black Widow',
+        chronoOrder: 32,
+        releaseDate: 'July 9, 2021',
+        releaseISO: '2021-07-09',
+        releaseYear: 2021,
+        timelineYear: '2016 (Earth-616)',
+        eraGroup: '2016 – 2018 • Civil War, Deadpool, Venom & Infinity War',
+        type: 'Movie',
+        phaseId: 'phase-4',
+        phaseLabel: 'Phase Four (Set Post-Civil War)',
+        universe: 'Earth-616',
+        director: 'Cate Shortland',
+        cast: 'Scarlett Johansson, Florence Pugh, David Harbour, Wyatt Russell',
+        doomsdayEssential: false,
+        bridgeTag: 'Yelena Belova & Red Guardian Debut',
+        summary: 'Natasha Romanoff reunites with Yelena Belova and Alexei Shostakov to dismantle the Red Room.',
+        doomsdayConnection: 'Introduces Yelena Belova, Red Guardian, Taskmaster, and Valentina Allegra de Fontaine—core members of Thunderbolts* / The New Avengers in Doomsday.',
+        connectedIds: ['civil-war', 'infinity-war', 'thunderbolts']
+      },
+      {
+        id: 'black-panther',
+        title: 'Black Panther',
+        chronoOrder: 33,
+        releaseDate: 'February 16, 2018',
+        releaseISO: '2018-02-16',
+        releaseYear: 2018,
+        timelineYear: '2016 (Earth-616)',
+        eraGroup: '2016 – 2018 • Civil War, Deadpool, Venom & Infinity War',
+        type: 'Movie',
+        phaseId: 'phase-3',
+        phaseLabel: 'Phase Three',
+        universe: 'Earth-616',
+        director: 'Ryan Coogler',
+        cast: 'Chadwick Boseman, Michael B. Jordan, Lupita Nyong’o, Letitia Wright, Winston Duke',
+        doomsdayEssential: false,
+        bridgeTag: 'Wakanda Opens to the World',
+        summary: 'King T’Challa defends Wakanda’s throne against Erik Killmonger and shares Wakandan technology globally.',
+        doomsdayConnection: 'Establishes Shuri and M’Baku’s leadership in Wakanda ahead of Avengers: Doomsday.',
+        connectedIds: ['civil-war', 'infinity-war', 'wakanda-forever']
+      },
+      {
+        id: 'spider-man-hc',
+        title: 'Spider-Man: Homecoming',
+        chronoOrder: 34,
+        releaseDate: 'July 7, 2017',
+        releaseISO: '2017-07-07',
+        releaseYear: 2017,
+        timelineYear: '2016 (Earth-616)',
+        eraGroup: '2016 – 2018 • Civil War, Deadpool, Venom & Infinity War',
+        type: 'Movie',
+        phaseId: 'phase-3',
+        phaseLabel: 'Phase Three',
+        universe: 'Earth-616',
+        director: 'Jon Watts',
+        cast: 'Tom Holland, Michael Keaton, Robert Downey Jr., Zendaya',
+        doomsdayEssential: false,
+        bridgeTag: 'Peter Parker & Tony Stark Mentorship',
+        summary: 'Peter Parker balances high school life in Queens with stopping Adrian Toomes (Vulture) under Tony Stark’s guidance.',
+        doomsdayConnection: 'Establishes Peter-1’s deep bond with Tony Stark—making Doctor Doom’s resemblance to Stark devastating.',
+        connectedIds: ['civil-war', 'infinity-war', 'far-from-home', 'no-way-home']
+      },
+      {
+        id: 'doctor-strange-1',
+        title: 'Doctor Strange',
+        chronoOrder: 35,
+        releaseDate: 'November 4, 2016',
+        releaseISO: '2016-11-04',
+        releaseYear: 2016,
+        timelineYear: '2016 – 2017 (Earth-616)',
+        eraGroup: '2016 – 2018 • Civil War, Deadpool, Venom & Infinity War',
+        type: 'Movie',
+        phaseId: 'phase-3',
+        phaseLabel: 'Phase Three',
+        universe: 'Earth-616',
+        director: 'Scott Derrickson',
+        cast: 'Benedict Cumberbatch, Chiwetel Ejiofor, Rachel McAdams, Benedict Wong, Tilda Swinton',
+        doomsdayEssential: true,
+        bridgeTag: 'First Warning of the Multiverse',
+        summary: 'Surgeon Stephen Strange learns the Mystic Arts at Kamar-Taj and uses the Time Stone to trap Dormammu.',
+        doomsdayConnection: 'The Ancient One explicitly introduces the "Multiverse" to Earth-616, setting Stephen Strange on the path to Incursion management.',
+        connectedIds: ['thor-3', 'infinity-war', 'no-way-home', 'multiverse-of-madness']
+      },
+      {
+        id: 'thor-3',
+        title: 'Thor: Ragnarok',
+        chronoOrder: 36,
+        releaseDate: 'November 3, 2017',
+        releaseISO: '2017-11-03',
+        releaseYear: 2017,
+        timelineYear: '2017 (Earth-616)',
+        eraGroup: '2016 – 2018 • Civil War, Deadpool, Venom & Infinity War',
+        type: 'Movie',
+        phaseId: 'phase-3',
+        phaseLabel: 'Phase Three',
+        universe: 'Earth-616',
+        director: 'Taika Waititi',
+        cast: 'Chris Hemsworth, Tom Hiddleston, Cate Blanchett, Mark Ruffalo, Tessa Thompson',
+        doomsdayEssential: false,
+        bridgeTag: 'Asgard Destroyed & Thanos Intercepts',
+        summary: 'Thor escapes Sakaar with Hulk and Valkyrie, triggering Ragnarok to defeat Hela before Thanos’s ship attacks.',
+        doomsdayConnection: 'Sets up Thor’s cosmic arc and Loki’s redemption leading into Infinity War and Doomsday.',
+        connectedIds: ['doctor-strange-1', 'infinity-war', 'thor-4']
+      },
+      {
+        id: 'deadpool-2',
+        title: 'Deadpool 2',
+        chronoOrder: 37,
+        releaseDate: 'May 18, 2018',
+        releaseISO: '2018-05-18',
+        releaseYear: 2018,
+        timelineYear: '2018 (Earth-10005)',
+        eraGroup: '2016 – 2018 • Civil War, Deadpool, Venom & Infinity War',
+        type: 'Multiverse Film',
+        phaseId: 'earth-10005',
+        phaseLabel: 'Earth-10005 • X-Men Saga (Film 11 of 14)',
+        universe: 'Earth-10005',
+        director: 'David Leitch',
+        cast: 'Ryan Reynolds, Josh Brolin, Zazie Beetz, Julian Dennison, Terry Crews',
+        doomsdayEssential: false,
+        bridgeTag: 'Cable’s Time-Slider Alerted the TVA',
+        summary: 'Deadpool forms X-Force to protect young mutant Russell from time-traveling cyborg Cable, later using Cable’s device to rewrite timelines.',
+        doomsdayConnection: 'Wade’s misuse of Cable’s time-travel device draws the attention of TVA agent Mr. Paradox in Deadpool & Wolverine.',
+        connectedIds: ['deadpool-1', 'xmen-origins', 'deadpool-wolverine']
+      },
+      {
+        id: 'venom-1',
+        title: 'Venom',
+        chronoOrder: 38,
+        releaseDate: 'October 5, 2018',
+        releaseISO: '2018-10-05',
+        releaseYear: 2018,
+        timelineYear: '2018 (Earth-688)',
+        eraGroup: '2016 – 2018 • Civil War, Deadpool, Venom & Infinity War',
+        type: 'Multiverse Film',
+        phaseId: 'earth-688',
+        phaseLabel: 'Earth-688 • Venom / SSU (1 of 3)',
+        universe: 'Earth-688',
+        director: 'Ruben Fleischer',
+        cast: 'Tom Hardy, Michelle Williams, Riz Ahmed',
+        doomsdayEssential: false,
+        bridgeTag: 'Eddie Brock & Venom Hive-Mind',
+        summary: 'Investigative journalist Eddie Brock bonds with the alien symbiote Venom in San Francisco to stop Carlton Drake and Riot.',
+        doomsdayConnection: 'Establishes the Symbiote Multiversal Hive-Mind, which shares memories across every reality.',
+        connectedIds: ['venom-2', 'no-way-home', 'venom-3']
+      },
+      {
+        id: 'ant-man-2',
+        title: 'Ant-Man and the Wasp',
+        chronoOrder: 39,
+        releaseDate: 'July 6, 2018',
+        releaseISO: '2018-07-06',
+        releaseYear: 2018,
+        timelineYear: '2018 (Earth-616)',
+        eraGroup: '2016 – 2018 • Civil War, Deadpool, Venom & Infinity War',
+        type: 'Movie',
+        phaseId: 'phase-3',
+        phaseLabel: 'Phase Three',
+        universe: 'Earth-616',
+        director: 'Peyton Reed',
+        cast: 'Paul Rudd, Evangeline Lilly, Michelle Pfeiffer, Hannah John-Kamen',
+        doomsdayEssential: false,
+        bridgeTag: 'Janet van Dyne & Ghost (Ava Starr)',
+        summary: 'Scott Lang and Hope van Dyne rescue Janet van Dyne from the Quantum Realm just as Thanos snaps half of life away.',
+        doomsdayConnection: 'Introduces Ghost (future Thunderbolt / New Avenger) and traps Scott in the Quantum Realm for 5 years.',
+        connectedIds: ['ant-man-1', 'infinity-war', 'endgame', 'thunderbolts']
+      },
+      {
+        id: 'infinity-war',
+        title: 'Avengers: Infinity War',
+        chronoOrder: 40,
+        releaseDate: 'April 27, 2018',
+        releaseISO: '2018-04-27',
+        releaseYear: 2018,
+        timelineYear: '2018 (Earth-616)',
+        eraGroup: '2016 – 2018 • Civil War, Deadpool, Venom & Infinity War',
+        type: 'Movie',
+        phaseId: 'phase-3',
+        phaseLabel: 'Phase Three',
+        universe: 'Earth-616',
+        director: 'Anthony & Joe Russo',
+        cast: 'Robert Downey Jr., Chris Evans, Josh Brolin, Benedict Cumberbatch, Tom Holland, Chris Hemsworth',
+        doomsdayEssential: true,
+        bridgeTag: 'Doctor Strange Sees 14,000,605 Futures',
+        summary: 'Thanos collects all six Infinity Stones across Earth and Titan, wiping out half of all life in the universe.',
+        doomsdayConnection: 'Directed by the Russo Brothers; establishes the cosmic stakes and Doctor Strange’s willingness to make impossible multiverse choices.',
+        connectedIds: ['thor-3', 'doctor-strange-1', 'endgame', 'avengers-doomsday']
+      },
+
+      // ==================== 2021–2025: ENDGAME, TVA, MULTIVERSE FRACTURES ====================
+      {
+        id: 'venom-2',
+        title: 'Venom: Let There Be Carnage',
+        chronoOrder: 41,
+        releaseDate: 'October 1, 2021',
+        releaseISO: '2021-10-01',
+        releaseYear: 2021,
+        timelineYear: '2021 (Earth-688)',
+        eraGroup: '2021 – 2025 • The Blip Reversed, TVA & Multiverse Fractures',
+        type: 'Multiverse Film',
+        phaseId: 'earth-688',
+        phaseLabel: 'Earth-688 • Venom / SSU (2 of 3)',
+        universe: 'Earth-688',
+        director: 'Andy Serkis',
+        cast: 'Tom Hardy, Woody Harrelson, Naomie Harris, Stephen Graham',
+        doomsdayEssential: true,
+        bridgeTag: 'Post-Credits Teleportation to Earth-616',
+        summary: 'Eddie and Venom battle serial killer Cletus Kasady and the Carnage symbiote before a multiverse tremor transports them to Earth-616.',
+        doomsdayConnection: 'Post-credits directly links Earth-688 to Earth-616 as Doctor Strange’s spell pulls Eddie Brock into the MCU.',
+        connectedIds: ['venom-1', 'no-way-home', 'venom-3']
+      },
+      {
+        id: 'endgame',
+        title: 'Avengers: Endgame',
+        chronoOrder: 42,
+        releaseDate: 'April 26, 2019',
+        releaseISO: '2019-04-26',
+        releaseYear: 2019,
+        timelineYear: '2023 (Earth-616)',
+        eraGroup: '2021 – 2025 • The Blip Reversed, TVA & Multiverse Fractures',
+        type: 'Movie',
+        phaseId: 'phase-3',
+        phaseLabel: 'Phase Three',
+        universe: 'Earth-616',
+        director: 'Anthony & Joe Russo',
+        cast: 'Robert Downey Jr., Chris Evans, Scarlett Johansson, Mark Ruffalo, Chris Hemsworth, Jeremy Renner',
+        doomsdayEssential: true,
+        bridgeTag: 'Time Heist Shatters Sacred Timeline',
+        summary: 'The surviving Avengers travel through the Quantum Realm to retrieve past Infinity Stones, reversing the Blip at the cost of Tony Stark’s life.',
+        doomsdayConnection: 'ESSENTIAL: The Avengers’ Time Heist causes Loki to escape with the Tesseract (creating the TVA timeline) and leaves Tony Stark’s legacy open for Doctor Doom.',
+        connectedIds: ['infinity-war', 'loki-s1', 'wandavision', 'far-from-home', 'avengers-doomsday']
+      },
+      {
+        id: 'loki-s1',
+        title: 'Loki: Season 1',
+        chronoOrder: 43,
+        releaseDate: 'June 9, 2021',
+        releaseISO: '2021-06-09',
+        releaseYear: 2021,
+        timelineYear: 'Outside Time (TVA)',
+        eraGroup: '2021 – 2025 • The Blip Reversed, TVA & Multiverse Fractures',
+        type: 'Series',
+        phaseId: 'phase-4',
+        phaseLabel: 'Phase Four',
+        universe: 'Earth-616',
+        director: 'Kate Herron',
+        cast: 'Tom Hiddleston, Owen Wilson, Sophia Di Martino, Jonathan Majors, Gugu Mbatha-Raw',
+        doomsdayEssential: true,
+        bridgeTag: 'Sacred Timeline Shatters into Multiverse',
+        summary: 'Captured by the Time Variance Authority, 2012 Loki and Sylvie reach the Citadel at the End of Time and kill He Who Remains, unleashing infinite timeline branches.',
+        doomsdayConnection: 'THE CATALYST: The death of He Who Remains allows the Multiverse to branch uncontrollably, making Incursions and Avengers: Doomsday inevitable.',
+        connectedIds: ['avengers-1', 'endgame', 'loki-s2', 'quantumania', 'deadpool-wolverine']
+      },
+      {
+        id: 'loki-s2',
+        title: 'Loki: Season 2',
+        chronoOrder: 44,
+        releaseDate: 'October 5, 2023',
+        releaseISO: '2023-10-05',
+        releaseYear: 2023,
+        timelineYear: 'End of Time (TVA)',
+        eraGroup: '2021 – 2025 • The Blip Reversed, TVA & Multiverse Fractures',
+        type: 'Series',
+        phaseId: 'phase-5',
+        phaseLabel: 'Phase Five',
+        universe: 'Earth-616',
+        director: 'Justin Benson & Aaron Moorhead',
+        cast: 'Tom Hiddleston, Owen Wilson, Ke Huy Quan, Sophia Di Martino',
+        doomsdayEssential: true,
+        bridgeTag: 'Loki Becomes God of Stories (Yggdrasil)',
+        summary: 'Mastering time-slipping, Loki destroys the Temporal Loom and weaves every dying timeline branch into a living Multiverse Tree (Yggdrasil), sitting alone at the End of Time.',
+        doomsdayConnection: 'CRITICAL NEXUS: Loki physically holds the entire Multiverse together at the End of Time—making him Doctor Doom’s primary target in Avengers: Doomsday.',
+        connectedIds: ['loki-s1', 'deadpool-wolverine', 'avengers-doomsday', 'secret-wars']
+      },
+      {
+        id: 'wandavision',
+        title: 'WandaVision',
+        chronoOrder: 45,
+        releaseDate: 'January 15, 2021',
+        releaseISO: '2021-01-15',
+        releaseYear: 2021,
+        timelineYear: '2023 (Fall • Earth-616)',
+        eraGroup: '2021 – 2025 • The Blip Reversed, TVA & Multiverse Fractures',
+        type: 'Series',
+        phaseId: 'phase-4',
+        phaseLabel: 'Phase Four',
+        universe: 'Earth-616',
+        director: 'Matt Shakman',
+        cast: 'Elizabeth Olsen, Paul Bettany, Kathryn Hahn, Teyonah Parris',
+        doomsdayEssential: true,
+        bridgeTag: 'Scarlet Witch Awakens & Monica Powered',
+        summary: 'Grief-stricken after Endgame, Wanda Maximoff traps Westview in a sitcom Hex, awakening as the Scarlet Witch and claiming the Darkhold.',
+        doomsdayConnection: 'Gives Monica Rambeau her light-energy powers (leading to her Earth-10005 X-Men crossover) and sets Wanda on her multiverse Darkhold quest.',
+        connectedIds: ['endgame', 'multiverse-of-madness', 'the-marvels']
+      },
+      {
+        id: 'falcon-ws',
+        title: 'The Falcon and the Winter Soldier',
+        chronoOrder: 46,
+        releaseDate: 'March 19, 2021',
+        releaseISO: '2021-03-19',
+        releaseYear: 2021,
+        timelineYear: '2024 (Spring • Earth-616)',
+        eraGroup: '2021 – 2025 • The Blip Reversed, TVA & Multiverse Fractures',
+        type: 'Series',
+        phaseId: 'phase-4',
+        phaseLabel: 'Phase Four',
+        universe: 'Earth-616',
+        director: 'Kari Skogland',
+        cast: 'Anthony Mackie, Sebastian Stan, Wyatt Russell, Daniel Brühl, Julia Louis-Dreyfus',
+        doomsdayEssential: false,
+        bridgeTag: 'Sam Wilson Becomes Captain America',
+        summary: 'Sam Wilson accepts Steve Rogers’s shield as Captain America while John Walker is recruited by Valentina as U.S. Agent.',
+        doomsdayConnection: 'Establishes Sam Wilson as the new Captain America leading Earth’s Avengers into Doomsday, and recruits U.S. Agent for Thunderbolts*.',
+        connectedIds: ['endgame', 'cap-4', 'thunderbolts', 'avengers-doomsday']
+      },
+      {
+        id: 'far-from-home',
+        title: 'Spider-Man: Far From Home',
+        chronoOrder: 47,
+        releaseDate: 'July 2, 2019',
+        releaseISO: '2019-07-02',
+        releaseYear: 2019,
+        timelineYear: '2024 (Summer • Earth-616)',
+        eraGroup: '2021 – 2025 • The Blip Reversed, TVA & Multiverse Fractures',
+        type: 'Movie',
+        phaseId: 'phase-3',
+        phaseLabel: 'Phase Three Finale',
+        universe: 'Earth-616',
+        director: 'Jon Watts',
+        cast: 'Tom Holland, Zendaya, Jake Gyllenhaal, Samuel L. Jackson',
+        doomsdayEssential: false,
+        bridgeTag: 'Mysterio Exposes Peter Parker’s Identity',
+        summary: 'On a European school trip, Peter Parker faces Mysterio, who fakes multiverse origins and publicly reveals Spider-Man’s identity.',
+        doomsdayConnection: 'Triggers Peter Parker’s desperation to erase the world’s memory in No Way Home, cracking open the multiverse.',
+        connectedIds: ['endgame', 'no-way-home']
+      },
+      {
+        id: 'shang-chi',
+        title: 'Shang-Chi and the Legend of the Ten Rings',
+        chronoOrder: 48,
+        releaseDate: 'September 3, 2021',
+        releaseISO: '2021-09-03',
+        releaseYear: 2021,
+        timelineYear: '2024 (Earth-616)',
+        eraGroup: '2021 – 2025 • The Blip Reversed, TVA & Multiverse Fractures',
+        type: 'Movie',
+        phaseId: 'phase-4',
+        phaseLabel: 'Phase Four',
+        universe: 'Earth-616',
+        director: 'Destin Daniel Cretton',
+        cast: 'Simu Liu, Awkwafina, Tony Leung, Michelle Yeoh, Benedict Wong',
+        doomsdayEssential: false,
+        bridgeTag: 'Ten Rings Cosmic Beacon',
+        summary: 'Shang-Chi confronts his father Wenwu and the mystical Ten Rings, which Wong, Bruce Banner, and Carol Danvers discover are transmitting a beacon.',
+        doomsdayConnection: 'Shang-Chi joins Earth-616’s frontline heroes in Avengers: Doomsday while Destin Daniel Cretton directs Spider-Man: Brand New Day.',
+        connectedIds: ['iron-man-3', 'brand-new-day', 'avengers-doomsday']
+      },
+      {
+        id: 'eternals',
+        title: 'Eternals',
+        chronoOrder: 49,
+        releaseDate: 'November 5, 2021',
+        releaseISO: '2021-11-05',
+        releaseYear: 2021,
+        timelineYear: '2024 (Earth-616)',
+        eraGroup: '2021 – 2025 • The Blip Reversed, TVA & Multiverse Fractures',
+        type: 'Movie',
+        phaseId: 'phase-4',
+        phaseLabel: 'Phase Four',
+        universe: 'Earth-616',
+        director: 'Chloé Zhao',
+        cast: 'Gemma Chan, Richard Madden, Angelina Jolie, Salma Hayek, Kumail Nanjiani',
+        doomsdayEssential: false,
+        bridgeTag: 'Tiamut Island & Adamantium Source',
+        summary: 'Immortal cosmic beings emerge from hiding to stop the Emergence of Celestial Tiamut in the Indian Ocean.',
+        doomsdayConnection: 'The petrified Celestial Tiamut in the Indian Ocean becomes the source of Adamantium in Captain America: Brave New World.',
+        connectedIds: ['gotg-2', 'cap-4']
+      },
+      {
+        id: 'no-way-home',
+        title: 'Spider-Man: No Way Home',
+        chronoOrder: 50,
+        releaseDate: 'December 17, 2021',
+        releaseISO: '2021-12-17',
+        releaseYear: 2021,
+        timelineYear: '2024 (Late • Earth-616)',
+        eraGroup: '2021 – 2025 • The Blip Reversed, TVA & Multiverse Fractures',
+        type: 'Movie',
+        phaseId: 'phase-4',
+        phaseLabel: 'Phase Four',
+        universe: 'Earth-616',
+        director: 'Jon Watts',
+        cast: 'Tom Holland, Tobey Maguire, Andrew Garfield, Benedict Cumberbatch, Willem Dafoe, Alfred Molina, Jamie Foxx',
+        doomsdayEssential: true,
+        bridgeTag: '3 Spider-Men Unite + Venom Drop',
+        summary: 'Doctor Strange’s botched memory spell tears open the Multiverse, uniting Earth-616’s Peter Parker with Tobey Maguire (Earth-96283) and Andrew Garfield (Earth-120703).',
+        doomsdayConnection: 'MAJOR NEXUS: Directly merges Earth-616, Earth-96283, Earth-120703, and Earth-688—leaving behind a piece of Venom’s symbiote in Earth-616.',
+        connectedIds: ['raimi-sm3', 'webb-tasm2', 'venom-2', 'venom-3', 'multiverse-of-madness', 'brand-new-day']
+      },
+      {
+        id: 'venom-3',
+        title: 'Venom: The Last Dance',
+        chronoOrder: 51,
+        releaseDate: 'October 25, 2024',
+        releaseISO: '2024-10-25',
+        releaseYear: 2024,
+        timelineYear: '2024 (Earth-688)',
+        eraGroup: '2021 – 2025 • The Blip Reversed, TVA & Multiverse Fractures',
+        type: 'Multiverse Film',
+        phaseId: 'earth-688',
+        phaseLabel: 'Earth-688 • Venom / SSU (3 of 3)',
+        universe: 'Earth-688',
+        director: 'Kelly Marcel',
+        cast: 'Tom Hardy, Chiwetel Ejiofor, Juno Temple, Rhys Ifans, Andy Serkis (Knull)',
+        doomsdayEssential: false,
+        bridgeTag: 'Knull Awakens & Codex Threat',
+        summary: 'Returned from Earth-616, Eddie Brock and Venom are hunted across Earth-688 by Xenophages sent by Knull, the King in Black.',
+        doomsdayConnection: 'Connects directly from No Way Home’s Mexican bar scene and unleashes Knull, a cosmic threat looming over the multiverse.',
+        connectedIds: ['venom-2', 'no-way-home', 'brand-new-day']
+      },
+      {
+        id: 'deadpool-wolverine',
+        title: 'Deadpool & Wolverine',
+        chronoOrder: 52,
+        releaseDate: 'July 26, 2024',
+        releaseISO: '2024-07-26',
+        releaseYear: 2024,
+        timelineYear: '2024 / TVA Void (Earth-10005 ↔ 616)',
+        eraGroup: '2021 – 2025 • The Blip Reversed, TVA & Multiverse Fractures',
+        type: 'Movie',
+        phaseId: 'phase-5',
+        phaseLabel: 'Phase Five • Earth-10005 Saga (Film 14 of 14)',
+        universe: 'Earth-10005',
+        director: 'Shawn Levy',
+        cast: 'Ryan Reynolds, Hugh Jackman, Emma Corrin, Matthew Macfadyen, Channing Tatum, Dafne Keen, Wesley Snipes',
+        doomsdayEssential: true,
+        bridgeTag: 'TVA, The Void, Gambit & Anchor Beings',
+        summary: 'To save Earth-10005 after Logan’s death, Deadpool recruits a "worst" Wolverine variant, battles Cassandra Nova in the TVA Void alongside Gambit, Blade, and X-23, and saves his world.',
+        doomsdayConnection: 'ESSENTIAL: Explains Anchor Beings, merges TVA lore with Fox’s Earth-10005, and introduces Channing Tatum’s Gambit (confirmed for Avengers: Doomsday).',
+        connectedIds: ['logan-2017', 'loki-s2', 'the-marvels', 'avengers-doomsday', 'secret-wars']
+      },
+      {
+        id: 'moon-knight',
+        title: 'Moon Knight',
+        chronoOrder: 53,
+        releaseDate: 'March 30, 2022',
+        releaseISO: '2022-03-30',
+        releaseYear: 2022,
+        timelineYear: '2025 (Spring • Earth-616)',
+        eraGroup: '2021 – 2025 • The Blip Reversed, TVA & Multiverse Fractures',
+        type: 'Series',
+        phaseId: 'phase-4',
+        phaseLabel: 'Phase Four • Supernatural Corner',
+        universe: 'Supernatural',
+        director: 'Mohamed Diab',
+        cast: 'Oscar Isaac, Ethan Hawke, May Calamawy, F. Murray Abraham',
+        doomsdayEssential: false,
+        bridgeTag: 'Khonshu, Ennead Gods & Rama-Tut Lore',
+        summary: 'Marc Spector, Steven Grant, and Jake Lockley serve as the avatar of Egyptian moon god Khonshu to stop Arthur Harrow from freeing Ammit.',
+        doomsdayConnection: 'Establishes the Egyptian Ennead pantheon, the Duat afterlife, and Rama-Tut lore—positioning Moon Knight for Midnight Suns and Secret Wars.',
+        connectedIds: ['doctor-strange-1', 'wakanda-forever', 'secret-wars']
+      },
+      {
+        id: 'multiverse-of-madness',
+        title: 'Doctor Strange in the Multiverse of Madness',
+        chronoOrder: 54,
+        releaseDate: 'May 6, 2022',
+        releaseISO: '2022-05-06',
+        releaseYear: 2022,
+        timelineYear: '2025 (Earth-616 / Earth-838)',
+        eraGroup: '2021 – 2025 • The Blip Reversed, TVA & Multiverse Fractures',
+        type: 'Movie',
+        phaseId: 'phase-4',
+        phaseLabel: 'Phase Four',
+        universe: 'Earth-616',
+        director: 'Sam Raimi',
+        cast: 'Benedict Cumberbatch, Elizabeth Olsen, Xochitl Gomez, Patrick Stewart, John Krasinski, Hayley Atwell',
+        doomsdayEssential: true,
+        bridgeTag: 'Incursions Defined & Clea Arrival',
+        summary: 'Doctor Strange and multiverse-hopper America Chavez flee a Darkhold-corrupted Scarlet Witch across Earth-838, learning how Incursions destroy entire universes.',
+        doomsdayConnection: 'CRITICAL NEXUS: Formally introduces "Incursions"—when two universes collide and destroy one or both—the central crisis of Avengers: Doomsday & Secret Wars.',
+        connectedIds: ['wandavision', 'no-way-home', 'avengers-doomsday', 'secret-wars']
+      },
+      {
+        id: 'thor-4',
+        title: 'Thor: Love and Thunder',
+        chronoOrder: 55,
+        releaseDate: 'July 8, 2022',
+        releaseISO: '2022-07-08',
+        releaseYear: 2022,
+        timelineYear: '2025 (Earth-616)',
+        eraGroup: '2021 – 2025 • The Blip Reversed, TVA & Multiverse Fractures',
+        type: 'Movie',
+        phaseId: 'phase-4',
+        phaseLabel: 'Phase Four',
+        universe: 'Earth-616',
+        director: 'Taika Waititi',
+        cast: 'Chris Hemsworth, Natalie Portman, Christian Bale, Tessa Thompson, Brett Goldstein',
+        doomsdayEssential: false,
+        bridgeTag: 'Omnipotence City & Hercules',
+        summary: 'Thor teams up with Jane Foster (Mighty Thor) and Valkyrie to stop Gorr the God Butcher from reaching Eternity.',
+        doomsdayConnection: 'Thor adopts Love and returns as an original Avenger powerhouse in Avengers: Doomsday.',
+        connectedIds: ['thor-3', 'avengers-doomsday']
+      },
+      {
+        id: 'wakanda-forever',
+        title: 'Black Panther: Wakanda Forever',
+        chronoOrder: 56,
+        releaseDate: 'November 11, 2022',
+        releaseISO: '2022-11-11',
+        releaseYear: 2022,
+        timelineYear: '2025 (Earth-616)',
+        eraGroup: '2021 – 2025 • The Blip Reversed, TVA & Multiverse Fractures',
+        type: 'Movie',
+        phaseId: 'phase-4',
+        phaseLabel: 'Phase Four',
+        universe: 'Earth-616',
+        director: 'Ryan Coogler',
+        cast: 'Letitia Wright, Tenoch Huerta, Angela Bassett, Lupita Nyong’o, Winston Duke',
+        doomsdayEssential: false,
+        bridgeTag: 'Shuri as Black Panther & Namor',
+        summary: 'Mourning King T’Challa, Shuri becomes the new Black Panther to defend Wakanda against Namor and the underwater nation of Talokan.',
+        doomsdayConnection: 'Shuri, M’Baku, and Namor / Talokan are confirmed key factions joining Avengers: Doomsday.',
+        connectedIds: ['black-panther', 'avengers-doomsday']
+      },
+
+      // ==================== 2026–2029: INCURSIONS, DOOMSDAY, SECRET WARS & LOGAN ====================
+      {
+        id: 'quantumania',
+        title: 'Ant-Man and the Wasp: Quantumania',
+        chronoOrder: 57,
+        releaseDate: 'February 17, 2023',
+        releaseISO: '2023-02-17',
+        releaseYear: 2023,
+        timelineYear: '2026 (Earth-616 / Quantum Realm)',
+        eraGroup: '2026 – 2029 • Doomsday Convergence, Secret Wars & Future Logan',
+        type: 'Movie',
+        phaseId: 'phase-5',
+        phaseLabel: 'Phase Five',
+        universe: 'Earth-616',
+        director: 'Peyton Reed',
+        cast: 'Paul Rudd, Evangeline Lilly, Jonathan Majors, Kathryn Newton, Michelle Pfeiffer',
+        doomsdayEssential: false,
+        bridgeTag: 'Quantum Realm Wars & Multiverse Threat',
+        summary: 'Scott Lang and his family are pulled into the Quantum Realm, battling Kang the Conqueror while the Council of Kangs convenes.',
+        doomsdayConnection: 'Alerts Scott Lang that something catastrophic is coming to the multiverse, setting up the pivot to Doctor Doom.',
+        connectedIds: ['ant-man-2', 'loki-s1', 'loki-s2', 'avengers-doomsday']
+      },
+      {
+        id: 'gotg-3',
+        title: 'Guardians of the Galaxy Vol. 3',
+        chronoOrder: 58,
+        releaseDate: 'May 5, 2023',
+        releaseISO: '2023-05-05',
+        releaseYear: 2023,
+        timelineYear: '2026 (Earth-616)',
+        eraGroup: '2026 – 2029 • Doomsday Convergence, Secret Wars & Future Logan',
+        type: 'Movie',
+        phaseId: 'phase-5',
+        phaseLabel: 'Phase Five',
+        universe: 'Earth-616',
+        director: 'James Gunn',
+        cast: 'Chris Pratt, Karen Gillan, Bradley Cooper, Chukwudi Iwuji, Will Poulter',
+        doomsdayEssential: false,
+        bridgeTag: 'Star-Lord Returns to Earth',
+        summary: 'The Guardians risk everything to save Rocket from the High Evolutionary before parting ways, with Peter Quill returning to Earth.',
+        doomsdayConnection: 'Places "The Legendary Star-Lord" back on Earth-616 just in time for the Doomsday incursion.',
+        connectedIds: ['gotg-2', 'avengers-doomsday']
+      },
+      {
+        id: 'the-marvels',
+        title: 'The Marvels',
+        chronoOrder: 59,
+        releaseDate: 'November 10, 2023',
+        releaseISO: '2023-11-10',
+        releaseYear: 2023,
+        timelineYear: '2026 (Earth-616 → Earth-10005)',
+        eraGroup: '2026 – 2029 • Doomsday Convergence, Secret Wars & Future Logan',
+        type: 'Movie',
+        phaseId: 'phase-5',
+        phaseLabel: 'Phase Five',
+        universe: 'Earth-616',
+        director: 'Nia DaCosta',
+        cast: 'Brie Larson, Teyonah Parris, Iman Vellani, Samuel L. Jackson, Kelsey Grammer, Lashana Lynch',
+        doomsdayEssential: true,
+        bridgeTag: 'Monica Trapped in Earth-10005 X-Mansion',
+        summary: 'Carol Danvers, Monica Rambeau, and Kamala Khan swap places when using their powers; Monica seals a tear in space-time from the other side.',
+        doomsdayConnection: 'DIRECT DOOMSDAY BRIDGE: Monica Rambeau wakes up inside Earth-10005’s X-Mansion alongside Binary (Maria Rambeau) and Kelsey Grammer’s Beast!',
+        connectedIds: ['wandavision', 'xmen-3', 'xmen-dofp', 'deadpool-wolverine', 'avengers-doomsday']
+      },
+      {
+        id: 'cap-4',
+        title: 'Captain America: Brave New World',
+        chronoOrder: 60,
+        releaseDate: 'February 14, 2025',
+        releaseISO: '2025-02-14',
+        releaseYear: 2025,
+        timelineYear: '2027 (Earth-616)',
+        eraGroup: '2026 – 2029 • Doomsday Convergence, Secret Wars & Future Logan',
+        type: 'Movie',
+        phaseId: 'phase-5',
+        phaseLabel: 'Phase Five',
+        universe: 'Earth-616',
+        director: 'Julius Onah',
+        cast: 'Anthony Mackie, Harrison Ford, Danny Ramirez, Tim Blake Nelson, Giancarlo Esposito',
+        doomsdayEssential: true,
+        bridgeTag: 'Rebuilding the Avengers & Multiverse Warning',
+        summary: 'President Thaddeus Ross transforms into Red Hulk amid a global crisis over Celestial Island’s Adamantium, prompting Sam Wilson to rebuild the Avengers.',
+        doomsdayConnection: 'Post-credits scene sees Samuel Sterns (The Leader) warn Sam Wilson of imminent attacks from "other worlds"—directly foreshadowing Avengers: Doomsday.',
+        connectedIds: ['hulk-2008', 'eternals', 'falcon-ws', 'thunderbolts', 'avengers-doomsday']
+      },
+      {
+        id: 'thunderbolts',
+        title: 'Thunderbolts*',
+        chronoOrder: 61,
+        releaseDate: 'May 2, 2025',
+        releaseISO: '2025-05-02',
+        releaseYear: 2025,
+        timelineYear: '2027 (Earth-616)',
+        eraGroup: '2026 – 2029 • Doomsday Convergence, Secret Wars & Future Logan',
+        type: 'Movie',
+        phaseId: 'phase-5',
+        phaseLabel: 'Phase Five Finale',
+        universe: 'Earth-616',
+        director: 'Jake Schreier',
+        cast: 'Florence Pugh, Sebastian Stan, Wyatt Russell, David Harbour, Hannah John-Kamen, Lewis Pullman',
+        doomsdayEssential: true,
+        bridgeTag: 'Fantastic Four Ship Enters Earth-616!',
+        summary: 'Yelena Belova, Bucky Barnes, Red Guardian, Ghost, and U.S. Agent stop Sentry / The Void and are unveiled as "The New Avengers" in Watchtower.',
+        doomsdayConnection: 'DIRECT PRELUDE: In the post-credits scene, the New Avengers detect an extradimensional ship entering Earth-616 orbit—bearing the iconic "4" emblem of the Fantastic Four!',
+        connectedIds: ['black-widow', 'falcon-ws', 'cap-4', 'fantastic-four-2025', 'avengers-doomsday']
+      },
+      {
+        id: 'fantastic-four-2025',
+        title: 'The Fantastic Four: First Steps',
+        chronoOrder: 62,
+        releaseDate: 'July 25, 2025',
+        releaseISO: '2025-07-25',
+        releaseYear: 2025,
+        timelineYear: '1960s Retro-Future (Earth-828)',
+        eraGroup: '2026 – 2029 • Doomsday Convergence, Secret Wars & Future Logan',
+        type: 'Movie',
+        phaseId: 'phase-6',
+        phaseLabel: 'Phase Six • Earth-828',
+        universe: 'Earth-828',
+        director: 'Matt Shakman',
+        cast: 'Pedro Pascal, Vanessa Kirby, Joseph Quinn, Ebon Moss-Bachrach, Ralph Ineson, Julia Garner, Robert Downey Jr.',
+        doomsdayEssential: true,
+        bridgeTag: 'Galactus, Earth-828 & Doctor Doom Debut',
+        summary: 'On retro-futuristic Earth-828, Reed Richards, Sue Storm, Johnny Storm, and Ben Grimm defend their world from Galactus and the Silver Surfer before crossing into the Multiverse.',
+        doomsdayConnection: 'DIRECT DOOMSDAY LAUNCHPAD: Introduces Marvel’s First Family, their dimensional ship seen in Thunderbolts*, and sets the stage for Robert Downey Jr.’s Victor von Doom.',
+        connectedIds: ['thunderbolts', 'avengers-doomsday', 'secret-wars']
+      },
+      {
+        id: 'new-mutants',
+        title: 'The New Mutants',
+        chronoOrder: 63,
+        releaseDate: 'August 28, 2020',
+        releaseISO: '2020-08-28',
+        releaseYear: 2020,
+        timelineYear: '2027 (Earth-10005)',
+        eraGroup: '2026 – 2029 • Doomsday Convergence, Secret Wars & Future Logan',
+        type: 'Multiverse Film',
+        phaseId: 'earth-10005',
+        phaseLabel: 'Earth-10005 • X-Men Saga (Film 13 of 14)',
+        universe: 'Earth-10005',
+        director: 'Josh Boone',
+        cast: 'Maisie Williams, Anya Taylor-Joy, Charlie Heaton, Alice Braga, Blu Hunt, Henry Zaga',
+        doomsdayEssential: false,
+        bridgeTag: 'Essex Corp & Transigen Mutant Youth',
+        summary: 'Five young mutants—Magik, Wolfsbane, Cannonball, Sunspot, and Mirage—discover their powers while held in a secret Essex Corporation facility.',
+        doomsdayConnection: 'Ties directly to Nathaniel Essex (Mister Sinister) and Transigen’s mutant cloning program seen in Logan.',
+        connectedIds: ['xmen-apocalypse', 'logan-2017']
+      },
+      {
+        id: 'brand-new-day',
+        title: 'Spider-Man: Brand New Day',
+        chronoOrder: 64,
+        releaseDate: 'July 31, 2026',
+        releaseISO: '2026-07-31',
+        releaseYear: 2026,
+        timelineYear: '2027 (Earth-616)',
+        eraGroup: '2026 – 2029 • Doomsday Convergence, Secret Wars & Future Logan',
+        type: 'Movie',
+        phaseId: 'phase-6',
+        phaseLabel: 'Phase Six',
+        universe: 'Earth-616',
+        director: 'Destin Daniel Cretton',
+        cast: 'Tom Holland, Zendaya, Jacob Batalon, Sadie Sink',
+        doomsdayEssential: true,
+        bridgeTag: 'Street-Level Reset & Symbiote / Multiverse Thread',
+        summary: 'Forgotten by the world after No Way Home, Peter Parker builds a fresh life in New York as multiverse tremors and lingering symbiote threads escalate.',
+        doomsdayConnection: 'Positions Peter Parker right before he confronts Doctor Doom—who bears the exact face of his late mentor Tony Stark.',
+        connectedIds: ['no-way-home', 'venom-3', 'avengers-doomsday', 'secret-wars']
+      },
+      {
+        id: 'avengers-doomsday',
+        title: 'Avengers: Doomsday',
+        chronoOrder: 65,
+        releaseDate: 'December 18, 2026',
+        releaseISO: '2026-12-18',
+        releaseYear: 2026,
+        timelineYear: '2027 • Multiverse Convergence',
+        eraGroup: '2026 – 2029 • Doomsday Convergence, Secret Wars & Future Logan',
+        type: 'Tentpole Event',
+        phaseId: 'phase-6',
+        phaseLabel: 'Phase Six • Multiverse Collision',
+        universe: 'Earth-616',
+        director: 'Anthony & Joe Russo',
+        cast: 'Robert Downey Jr. (Doctor Doom), Chris Hemsworth, Anthony Mackie, Sebastian Stan, Florence Pugh, Pedro Pascal, Vanessa Kirby, Patrick Stewart, Ian McKellen, James Marsden, Kelsey Grammer, Alan Cumming, Channing Tatum, Tom Hiddleston, Simu Liu, Letitia Wright',
+        doomsdayEssential: true,
+        bridgeTag: 'THE GRAND CONVERGENCE • VICTOR VON DOOM',
+        summary: 'Victor von Doom (Robert Downey Jr.) unleashes a multiversal crisis that forces Earth-616’s Avengers, Wakandans, The New Avengers, Earth-828’s Fantastic Four, and Earth-10005’s X-Men into an unprecedented collision.',
+        doomsdayConnection: 'CULMINATION NODE: Every thread from Loki’s Yggdrasil throne, Monica Rambeau in Earth-10005, and the Fantastic Four’s arrival converges here.',
+        connectedIds: ['iron-man-1', 'endgame', 'loki-s2', 'xmen-dofp', 'deadpool-wolverine', 'thunderbolts', 'fantastic-four-2025', 'secret-wars']
+      },
+      {
+        id: 'secret-wars',
+        title: 'Avengers: Secret Wars',
+        chronoOrder: 66,
+        releaseDate: 'December 17, 2027',
+        releaseISO: '2027-12-17',
+        releaseYear: 2027,
+        timelineYear: '2028 • Battleworld',
+        eraGroup: '2026 – 2029 • Doomsday Convergence, Secret Wars & Future Logan',
+        type: 'Tentpole Event',
+        phaseId: 'phase-6',
+        phaseLabel: 'Phase Six • Multiverse Saga Finale',
+        universe: 'Earth-616',
+        director: 'Anthony & Joe Russo',
+        cast: 'Robert Downey Jr., Tom Holland, Tobey Maguire, Andrew Garfield, Hugh Jackman, Ryan Reynolds, Benedict Cumberbatch, Pedro Pascal, Oscar Isaac',
+        doomsdayEssential: true,
+        bridgeTag: 'BATTLEWORLD & MULTIVERSE REBIRTH',
+        summary: 'In the aftermath of the final Incursion, fragments of Earth-616, Earth-10005, Earth-828, Earth-96283, and Earth-120703 are forged into Battleworld under Doctor Doom.',
+        doomsdayConnection: 'THE ULTIMATE FINALE: Unites all Marvel cinematic eras—MCU Avengers, X-Men, Fantastic Four, Tobey & Andrew Spider-Men, and supernatural heroes—to reborn the Multiverse.',
+        connectedIds: ['avengers-doomsday', 'raimi-sm3', 'webb-tasm2', 'deadpool-wolverine', 'moon-knight', 'multiverse-of-madness']
+      },
+      {
+        id: 'logan-2017',
+        title: 'Logan',
+        chronoOrder: 67,
+        releaseDate: 'March 3, 2017',
+        releaseISO: '2017-03-03',
+        releaseYear: 2017,
+        timelineYear: '2029 (Earth-10005 Future)',
+        eraGroup: '2026 – 2029 • Doomsday Convergence, Secret Wars & Future Logan',
+        type: 'Multiverse Film',
+        phaseId: 'earth-10005',
+        phaseLabel: 'Earth-10005 • X-Men Saga (Film 10 of 14)',
+        universe: 'Earth-10005',
+        director: 'James Mangold',
+        cast: 'Hugh Jackman, Patrick Stewart, Dafne Keen, Boyd Holbrook, Stephen Merchant',
+        doomsdayEssential: true,
+        bridgeTag: 'Death of Earth-10005’s Anchor Being',
+        summary: 'In 2029, an aging, ailing Logan protects young mutant Laura (X-23) on one final journey across the border before sacrificing his life.',
+        doomsdayConnection: 'CRITICAL NEXUS: Logan is revealed by the TVA to be Earth-10005’s "Anchor Being"—his 2029 death triggers the slow decay of the entire X-Men universe.',
+        connectedIds: ['the-wolverine', 'new-mutants', 'deadpool-wolverine', 'avengers-doomsday']
+      }
+    ];
+
+    /**
+     * ============================================================================
+     * APPLICATION STATE & PERSISTENCE
+     * ============================================================================
+     */
+    const STORAGE_KEY = 'mcu_multiverse_watched_v1';
+
+    let state = {
+      viewMode: 'phase', // 'phase' | 'chrono' | 'release'
+      selectedUniverse: 'ALL',
+      doomsdayOnly: false,
+      searchQuery: '',
+      watchedIds: new Set(),
+      collapsedPhases: new Set()
+    };
+
+    // Load watched state safely from localStorage
+    function loadProgress() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) {
+            state.watchedIds = new Set(parsed);
+          }
+        }
+      } catch (err) {
+        console.warn('Could not load saved timeline progress:', err);
+      }
+    }
+
+    // Save watched state safely to localStorage
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...state.watchedIds]));
+      } catch (err) {
+        console.warn('Could not persist timeline progress:', err);
+      }
+      updateProgressUI();
+    }
+
+    // Show non-blocking TVA Toast Notification (No alert() used)
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colors = {
+        info: 'border-amber-500/50 bg-cosmos-900/95 text-amber-200',
+        success: 'border-emerald-500/50 bg-cosmos-900/95 text-emerald-200',
+        danger: 'border-red-500/50 bg-cosmos-900/95 text-red-200'
+      };
+      toast.className = `pointer-events-auto px-4 py-2.5 rounded-2xl border shadow-2xl text-xs font-medium flex items-center gap-2 transition-all duration-300 translate-y-2 opacity-0 ${colors[type] || colors.info}`;
+      toast.innerHTML = `<i class="fa-solid fa-bolt text-amber-400"></i><span>${message}</span>`;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 2600);
+    }
+
+    /**
+     * ============================================================================
+     * UNIVERSE STYLING HELPERS
+     * ============================================================================
+     */
+    function getUniverseBadgeStyle(universe) {
+      switch (universe) {
+        case 'Earth-616':
+          return 'bg-amber-500/15 text-amber-300 border-amber-500/35';
+        case 'Earth-96283':
+          return 'bg-red-500/15 text-red-300 border-red-500/35';
+        case 'Earth-120703':
+          return 'bg-blue-500/15 text-blue-300 border-blue-500/35';
+        case 'Earth-10005':
+          return 'bg-cyan-500/15 text-cyan-300 border-cyan-500/35';
+        case 'Earth-688':
+          return 'bg-purple-500/15 text-purple-300 border-purple-500/35';
+        case 'Earth-828':
+          return 'bg-sky-500/15 text-sky-300 border-sky-500/35';
+        case 'Supernatural':
+          return 'bg-yellow-400/15 text-yellow-200 border-yellow-400/35';
+        default:
+          return 'bg-slate-700/40 text-slate-300 border-slate-600';
+      }
+    }
+
+    function getPhaseAccentClasses(accent) {
+      const map = {
+        amber: {
+          border: 'border-amber-500/40',
+          bg: 'from-amber-500/15 via-cosmos-900 to-cosmos-900',
+          iconBg: 'bg-amber-500/20 text-amber-400 border-amber-500/40',
+          title: 'text-amber-200'
+        },
+        red: {
+          border: 'border-red-500/40',
+          bg: 'from-red-500/15 via-cosmos-900 to-cosmos-900',
+          iconBg: 'bg-red-500/20 text-red-400 border-red-500/40',
+          title: 'text-red-200'
+        },
+        blue: {
+          border: 'border-blue-500/40',
+          bg: 'from-blue-500/15 via-cosmos-900 to-cosmos-900',
+          iconBg: 'bg-blue-500/20 text-blue-400 border-blue-500/40',
+          title: 'text-blue-200'
+        },
+        cyan: {
+          border: 'border-cyan-500/40',
+          bg: 'from-cyan-500/15 via-cosmos-900 to-cosmos-900',
+          iconBg: 'bg-cyan-500/20 text-cyan-400 border-cyan-500/40',
+          title: 'text-cyan-200'
+        },
+        purple: {
+          border: 'border-purple-500/40',
+          bg: 'from-purple-500/15 via-cosmos-900 to-cosmos-900',
+          iconBg: 'bg-purple-500/20 text-purple-400 border-purple-500/40',
+          title: 'text-purple-200'
+        },
+        emerald: {
+          border: 'border-emerald-500/50',
+          bg: 'from-emerald-500/20 via-cosmos-900 to-red-950/30',
+          iconBg: 'bg-emerald-500/20 text-emerald-400 border-emerald-500/50',
+          title: 'text-emerald-200'
+        }
+      };
+      return map[accent] || map.amber;
+    }
+
+    /**
+     * ============================================================================
+     * FILTERING & RENDERING LOGIC
+     * ============================================================================
+     */
+    function getFilteredEntries() {
+      const q = state.searchQuery.trim().toLowerCase();
+
+      return MARVEL_ENTRIES.filter((item) => {
+        // Universe Filter
+        if (state.selectedUniverse !== 'ALL' && item.universe !== state.selectedUniverse) {
+          return false;
+        }
+        // Doomsday Essential Filter
+        if (state.doomsdayOnly && !item.doomsdayEssential) {
+          return false;
+        }
+        // Search Filter
+        if (q) {
+          const haystack = [
+            item.title,
+            item.universe,
+            item.phaseLabel,
+            item.releaseDate,
+            item.timelineYear,
+            item.cast,
+            item.director,
+            item.summary,
+            item.doomsdayConnection,
+            item.bridgeTag
+          ].join(' ').toLowerCase();
+
+          if (!haystack.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderUniversePills() {
+      const container = document.getElementById('universe-filters');
+      container.innerHTML = UNIVERSES.map((u) => {
+        const active = state.selectedUniverse === u.id;
+        const activeClass = active
+          ? 'bg-gradient-to-r from-amber-500 to-amber-400 text-cosmos-950 font-bold border-amber-300 shadow-lg shadow-amber-500/20'
+          : 'bg-cosmos-950/90 text-slate-300 hover:text-white border-slate-800 hover:border-slate-600 font-medium';
+
+        return `
+          <button
+            onclick="selectUniverse('${u.id}')"
+            class="shrink-0 px-3.5 py-1.5 rounded-full text-xs border transition-all flex items-center gap-1.5 ${activeClass}"
+          >
+            <span>${u.label}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function createEntryCardHTML(item, orderMode = 'none') {
+      const isWatched = state.watchedIds.has(item.id);
+      const universeStyle = getUniverseBadgeStyle(item.universe);
+      const isDoomsday = item.doomsdayEssential;
+
+      let orderBadge = '';
+      if (orderMode === 'chrono') {
+        orderBadge = `<span class="font-display text-[11px] font-black px-2 py-0.5 rounded-lg bg-amber-500 text-cosmos-950" title="In-Universe Chronological Order">Chrono #${item.chronoOrder}</span>`;
+      } else if (orderMode === 'release') {
+        orderBadge = `<span class="font-display text-[11px] font-black px-2 py-0.5 rounded-lg bg-cyan-400 text-cosmos-950" title="Theatrical / Streaming Release Order">Release #${item.releaseRank}</span>`;
+      }
+
+      return `
+        <article
+          class="group relative rounded-2xl glass-panel p-4 sm:p-5 transition-all duration-300 hover:-translate-y-0.5 cursor-pointer ${
+            isDoomsday ? 'border-emerald-500/35 shadow-lg shadow-emerald-950/20' : ''
+          } ${isWatched ? 'opacity-80' : ''}"
+          onclick="openDetailModal('${item.id}')"
+        >
+          <!-- Top Badges Row -->
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <div class="flex flex-wrap items-center gap-1.5">
+              ${orderBadge}
+              <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${universeStyle}">
+                ${item.universe}
+              </span>
+              <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-slate-800/90 text-slate-300 border border-slate-700/70">
+                ${item.type}
+              </span>
+              ${
+                isDoomsday
+                  ? `<span class="text-[10px] font-display font-bold tracking-wider uppercase px-2.5 py-0.5 rounded-full bg-gradient-to-r from-emerald-500/25 to-red-500/25 text-emerald-300 border border-emerald-400/50 flex items-center gap-1">
+                      <i class="fa-solid fa-mask text-[9px]"></i> Doomsday Nexus
+                    </span>`
+                  : ''
+              }
+            </div>
+
+            <!-- Watched Checkbox Button -->
+            <button
+              type="button"
+              onclick="event.stopPropagation(); toggleWatched('${item.id}')"
+              title="${isWatched ? 'Mark as Unwatched' : 'Mark as Watched'}"
+              class="px-2.5 py-1 rounded-xl text-xs font-semibold border transition-all flex items-center gap-1.5 ${
+                isWatched
+                  ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
+                  : 'bg-cosmos-950/80 text-slate-400 border-slate-700 hover:border-cyan-400 hover:text-cyan-300'
+              }"
+            >
+              <i class="fa-solid ${isWatched ? 'fa-circle-check text-emerald-400' : 'fa-circle'}"></i>
+              <span>${isWatched ? 'Watched' : 'Watch'}</span>
+            </button>
+          </div>
+
+          <!-- Title & Dual Date Metadata -->
+          <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1.5">
+            <h3 class="font-display text-base sm:text-lg font-bold text-white group-hover:text-amber-300 transition-colors">
+              ${item.title}
+            </h3>
+            <div class="flex flex-wrap items-center gap-2 text-[11px] font-mono shrink-0">
+              <span class="text-amber-300/95" title="Theatrical / Streaming Release Date">
+                <i class="fa-regular fa-calendar mr-1"></i>${item.releaseDate}
+              </span>
+              <span class="text-slate-600">|</span>
+              <span class="text-cyan-400" title="In-Universe Story Year">
+                <i class="fa-regular fa-clock mr-1"></i>${item.timelineYear}
+              </span>
+            </div>
+          </div>
+
+          <!-- Summary -->
+          <p class="text-xs sm:text-sm text-slate-300/90 mt-2 line-clamp-2 leading-relaxed">
+            ${item.summary}
+          </p>
+
+          <!-- Multiverse Bridge / Nexus Callout -->
+          <div class="mt-3 pt-2.5 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 text-[11px] text-amber-300/90 font-medium">
+              <i class="fa-solid fa-diagram-project text-cyan-400"></i>
+              <span>${item.bridgeTag}</span>
+            </div>
+            <span class="text-[11px] font-semibold text-cyan-400 group-hover:translate-x-0.5 transition-transform flex items-center gap-1">
+              <span>Inspect Nexus</span>
+              <i class="fa-solid fa-arrow-right text-[10px]"></i>
+            </span>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderTimeline() {
+      const root = document.getElementById('timeline-root');
+      const emptyState = document.getElementById('empty-state');
+      const collapseControls = document.getElementById('phase-collapse-controls');
+      const filtered = getFilteredEntries();
+
+      document.getElementById('visible-count').textContent = filtered.length;
+
+      // Update active filter badge
+      const filterLabel = document.getElementById('active-filter-label');
+      const activeTags = [];
+      if (state.selectedUniverse !== 'ALL') activeTags.push(state.selectedUniverse);
+      if (state.doomsdayOnly) activeTags.push('Avengers: Doomsday Essential');
+      if (state.searchQuery.trim()) activeTags.push(`"${state.searchQuery.trim()}"`);
+
+      if (activeTags.length > 0) {
+        filterLabel.textContent = `Active Filters: ${activeTags.join(' • ')}`;
+        filterLabel.classList.remove('hidden');
+      } else {
+        filterLabel.classList.add('hidden');
+      }
+
+      if (filtered.length === 0) {
+        root.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+      emptyState.classList.add('hidden');
+
+      if (state.viewMode === 'chrono') {
+        // In-Universe Chronological Watch Order View (Sorted by chronoOrder with Era Headers)
+        collapseControls.classList.add('hidden');
+        const sorted = [...filtered].sort((a, b) => a.chronoOrder - b.chronoOrder);
+        let currentEra = '';
+
+        root.innerHTML = `
+          <div class="mb-4 px-4 py-3 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-between text-xs text-amber-200">
+            <span><i class="fa-solid fa-clock-rotate-left text-amber-400 mr-2"></i><strong>In-Universe Story Chronology:</strong> Ordered from 1943 WWII through 2029 Future Logan across all connected timelines.</span>
+          </div>
+          <div class="relative pl-6 sm:pl-10">
+            <!-- Vertical Sacred Timeline Spine -->
+            <div class="absolute left-2 sm:left-4 top-2 bottom-2 w-1 rounded-full timeline-spine"></div>
+            <div class="space-y-4">
+              ${sorted
+                .map((item) => {
+                  let eraBanner = '';
+                  if (item.eraGroup && item.eraGroup !== currentEra) {
+                    currentEra = item.eraGroup;
+                    eraBanner = `
+                      <div class="pt-3 pb-1">
+                        <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-display font-bold bg-cosmos-900 border border-amber-500/40 text-amber-300 shadow-md">
+                          <i class="fa-solid fa-hourglass-half text-amber-400"></i>${currentEra}
+                        </span>
+                      </div>
+                    `;
+                  }
+                  return `
+                    ${eraBanner}
+                    <div class="relative">
+                      <!-- Timeline Node Dot -->
+                      <div class="absolute -left-[22px] sm:-left-[30px] top-6 w-3.5 h-3.5 rounded-full border-2 border-cosmos-950 ${
+                        item.doomsdayEssential ? 'bg-emerald-400 shadow-md shadow-emerald-400' : 'bg-amber-400'
+                      }"></div>
+                      ${createEntryCardHTML(item, 'chrono')}
+                    </div>
+                  `;
+                })
+                .join('')}
+            </div>
+          </div>
+        `;
+      } else if (state.viewMode === 'release') {
+        // Strict Real-World Release Date Order View (July 14, 2000 -> December 17, 2027)
+        collapseControls.classList.add('hidden');
+        const sorted = [...filtered]
+          .sort((a, b) => a.releaseISO.localeCompare(b.releaseISO))
+          .map((item, idx) => ({ ...item, releaseRank: idx + 1 }));
+
+        let currentYear = null;
+
+        root.innerHTML = `
+          <div class="mb-4 px-4 py-3 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-between text-xs text-cyan-200">
+            <span><i class="fa-solid fa-film text-cyan-400 mr-2"></i><strong>Real-World Release Date Chronology:</strong> Ordered strictly by theatrical &amp; streaming premiere dates from <em>X-Men (July 14, 2000)</em> to <em>Avengers: Secret Wars (December 17, 2027)</em>.</span>
+          </div>
+          <div class="relative pl-6 sm:pl-10">
+            <!-- Vertical Release Spine -->
+            <div class="absolute left-2 sm:left-4 top-2 bottom-2 w-1 rounded-full bg-gradient-to-b from-cyan-400 via-amber-400 to-emerald-400 shadow-lg shadow-cyan-500/30"></div>
+            <div class="space-y-4">
+              ${sorted
+                .map((item) => {
+                  let yearDivider = '';
+                  if (item.releaseYear !== currentYear) {
+                    currentYear = item.releaseYear;
+                    yearDivider = `
+                      <div class="pt-3 pb-1">
+                        <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-display font-black bg-cosmos-900 border border-cyan-400/50 text-cyan-300 shadow-md">
+                          <i class="fa-solid fa-calendar-check text-cyan-400"></i>RELEASE YEAR ${currentYear}
+                        </span>
+                      </div>
+                    `;
+                  }
+                  return `
+                    ${yearDivider}
+                    <div class="relative">
+                      <!-- Release Node Dot -->
+                      <div class="absolute -left-[22px] sm:-left-[30px] top-6 w-3.5 h-3.5 rounded-full border-2 border-cosmos-950 ${
+                        item.doomsdayEssential ? 'bg-emerald-400 shadow-md shadow-emerald-400' : 'bg-cyan-400'
+                      }"></div>
+                      ${createEntryCardHTML(item, 'release')}
+                    </div>
+                  `;
+                })
+                .join('')}
+            </div>
+          </div>
+        `;
+      } else {
+        // Phase & Universe Grouped View
+        collapseControls.classList.remove('hidden');
+
+        root.innerHTML = PHASE_GROUPS.map((group) => {
+          const groupItems = filtered
+            .filter((item) => item.phaseId === group.id)
+            .sort((a, b) => a.chronoOrder - b.chronoOrder);
+
+          if (groupItems.length === 0) return '';
+
+          const isCollapsed = state.collapsedPhases.has(group.id);
+          const accent = getPhaseAccentClasses(group.accent);
+          const watchedInGroup = groupItems.filter((i) => state.watchedIds.has(i.id)).length;
+
+          return `
+            <section class="rounded-3xl border ${accent.border} bg-gradient-to-br ${accent.bg} overflow-hidden shadow-xl">
+              <!-- Phase / Universe Header -->
+              <button
+                type="button"
+                onclick="togglePhaseCollapse('${group.id}')"
+                class="w-full px-5 sm:px-6 py-4 sm:py-5 flex items-center justify-between gap-4 text-left hover:bg-white/[0.02] transition-colors"
+              >
+                <div class="flex items-center gap-3.5">
+                  <div class="w-11 h-11 rounded-2xl border ${accent.iconBg} flex items-center justify-center shrink-0">
+                    <i class="fa-solid ${group.icon} text-lg"></i>
+                  </div>
+                  <div>
+                    <h2 class="font-display text-base sm:text-xl font-extrabold ${accent.title}">
+                      ${group.title}
+                    </h2>
+                    <p class="text-xs text-slate-400 mt-0.5">${group.subtitle}</p>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-3 shrink-0">
+                  <span class="hidden sm:inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-cosmos-950/80 text-slate-300 border border-slate-700/80">
+                    ${watchedInGroup}/${groupItems.length} Watched
+                  </span>
+                  <div class="w-8 h-8 rounded-xl bg-cosmos-950/80 border border-slate-700/80 flex items-center justify-center text-slate-300">
+                    <i class="fa-solid ${isCollapsed ? 'fa-chevron-down' : 'fa-chevron-up'} text-xs"></i>
+                  </div>
+                </div>
+              </button>
+
+              <!-- Phase Cards Grid -->
+              ${
+                isCollapsed
+                  ? ''
+                  : `<div class="px-5 sm:px-6 pb-6 pt-2 grid grid-cols-1 md:grid-cols-2 gap-4">
+                      ${groupItems.map((item) => createEntryCardHTML(item, 'none')).join('')}
+                    </div>`
+              }
+            </section>
+          `;
+        }).join('');
+      }
+    }
+
+    function updateProgressUI() {
+      const total = MARVEL_ENTRIES.length;
+      const watched = state.watchedIds.size;
+      const pct = total > 0 ? Math.round((watched / total) * 100) : 0;
+
+      document.getElementById('progress-text').textContent = `${watched} / ${total} (${pct}%)`;
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+    }
+
+    /**
+     * ============================================================================
+     * INTERACTIVE ACTIONS & MODAL
+     * ============================================================================
+     */
+    function toggleWatched(id) {
+      const entry = MARVEL_ENTRIES.find((e) => e.id === id);
+      if (!entry) return;
+
+      if (state.watchedIds.has(id)) {
+        state.watchedIds.delete(id);
+        showToast(`Unmarked "${entry.title}"`, 'info');
+      } else {
+        state.watchedIds.add(id);
+        showToast(`Logged "${entry.title}" in TVA Archive`, 'success');
+      }
+      saveProgress();
+      renderTimeline();
+
+      // Refresh modal if currently open
+      const modal = document.getElementById('detail-modal');
+      if (!modal.classList.contains('hidden')) {
+        openDetailModal(id);
+      }
+    }
+
+    function selectUniverse(universeId) {
+      state.selectedUniverse = universeId;
+      renderUniversePills();
+      renderTimeline();
+    }
+
+    function quickFilterUniverse(universeId) {
+      state.selectedUniverse = universeId;
+      state.doomsdayOnly = false;
+      updateDoomsdayButtonUI();
+      renderUniversePills();
+      renderTimeline();
+      document.getElementById('timeline-root').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      showToast(`Filtered timeline to ${universeId}`, 'info');
+    }
+
+    function toggleDoomsdayFilter(forceState = null) {
+      state.doomsdayOnly = forceState !== null ? forceState : !state.doomsdayOnly;
+      if (forceState === true) {
+        state.selectedUniverse = 'ALL';
+        renderUniversePills();
+      }
+      updateDoomsdayButtonUI();
+      renderTimeline();
+      if (state.doomsdayOnly) {
+        showToast('Showing Avengers: Doomsday Essential Nexus Entries', 'success');
+      }
+    }
+
+    function updateDoomsdayButtonUI() {
+      const btn = document.getElementById('doomsday-toggle-btn');
+      if (state.doomsdayOnly) {
+        btn.className = 'px-3.5 py-2 rounded-xl text-xs font-bold border transition-all flex items-center gap-2 bg-emerald-500 text-cosmos-950 border-emerald-300 shadow-lg shadow-emerald-500/30';
+      } else {
+        btn.className = 'px-3.5 py-2 rounded-xl text-xs font-bold border transition-all flex items-center gap-2 bg-cosmos-900 text-emerald-300 border-emerald-500/40 hover:bg-emerald-500/15';
+      }
+    }
+
+    function togglePhaseCollapse(phaseId) {
+      if (state.collapsedPhases.has(phaseId)) {
+        state.collapsedPhases.delete(phaseId);
+      } else {
+        state.collapsedPhases.add(phaseId);
+      }
+      renderTimeline();
+    }
+
+    function resetAllFilters() {
+      state.selectedUniverse = 'ALL';
+      state.doomsdayOnly = false;
+      state.searchQuery = '';
+      document.getElementById('search-input').value = '';
+      document.getElementById('clear-search-btn').classList.add('hidden');
+      updateDoomsdayButtonUI();
+      renderUniversePills();
+      renderTimeline();
+    }
+
+    function openDetailModal(id) {
+      const item = MARVEL_ENTRIES.find((e) => e.id === id);
+      if (!item) return;
+
+      const isWatched = state.watchedIds.has(item.id);
+      const universeStyle = getUniverseBadgeStyle(item.universe);
+
+      const releaseSorted = [...MARVEL_ENTRIES].sort((a, b) => a.releaseISO.localeCompare(b.releaseISO));
+      const releaseNumber = releaseSorted.findIndex((e) => e.id === item.id) + 1;
+
+      const connectedNodes = (item.connectedIds || [])
+        .map((cid) => MARVEL_ENTRIES.find((e) => e.id === cid))
+        .filter(Boolean);
+
+      const content = document.getElementById('modal-content');
+      content.innerHTML = `
+        <div class="pr-8">
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full border ${universeStyle}">${item.universe}</span>
+            <span class="text-xs px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">${item.phaseLabel}</span>
+            <span class="text-xs font-mono px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-300 border border-amber-500/30">Chrono #${item.chronoOrder}</span>
+            <span class="text-xs font-mono px-2 py-0.5 rounded-md bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">Release #${releaseNumber}</span>
+          </div>
+
+          <h2 class="font-display text-xl sm:text-2xl font-black text-white">${item.title}</h2>
+          <p class="text-xs text-slate-400 mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1">
+            <span>Release Date: <strong class="text-amber-300">${item.releaseDate}</strong></span>
+            <span>•</span>
+            <span>In-Universe Era: <strong class="text-cyan-300">${item.timelineYear}</strong></span>
+            <span>•</span>
+            <span>Director: <strong class="text-slate-200">${item.director}</strong></span>
+          </p>
+        </div>
+
+        <!-- Watched Toggle Bar -->
+        <div class="mt-4 flex items-center justify-between p-3 rounded-2xl bg-cosmos-950/90 border border-slate-800">
+          <span class="text-xs text-slate-300 font-medium">TVA Viewing Status</span>
+          <button
+            onclick="toggleWatched('${item.id}')"
+            class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${
+              isWatched
+                ? 'bg-emerald-500 text-cosmos-950'
+                : 'bg-slate-800 text-slate-200 hover:bg-amber-500 hover:text-cosmos-950'
+            }"
+          >
+            <i class="fa-solid ${isWatched ? 'fa-check-double' : 'fa-eye'}"></i>
+            <span>${isWatched ? 'Completed on Timeline' : 'Mark as Watched'}</span>
+          </button>
+        </div>
+
+        <!-- Synopsis -->
+        <div class="mt-4">
+          <h4 class="text-xs font-display uppercase tracking-wider text-slate-400 mb-1">Timeline Synopsis</h4>
+          <p class="text-sm text-slate-200 leading-relaxed">${item.summary}</p>
+        </div>
+
+        <!-- Key Cast -->
+        <div class="mt-4">
+          <h4 class="text-xs font-display uppercase tracking-wider text-slate-400 mb-1">Key Variants &amp; Cast</h4>
+          <p class="text-xs text-slate-300 bg-cosmos-950/60 p-3 rounded-xl border border-slate-800/80">${item.cast}</p>
+        </div>
+
+        <!-- Multiverse & Doomsday Connection -->
+        <div class="mt-4 p-4 rounded-2xl bg-gradient-to-r from-emerald-500/15 via-cosmos-950 to-amber-500/15 border border-emerald-500/40">
+          <div class="flex items-center gap-2 text-xs font-display font-bold text-emerald-300 uppercase tracking-wider mb-1.5">
+            <i class="fa-solid fa-mask"></i>
+            <span>Multiverse &amp; Avengers: Doomsday Connection</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-100 leading-relaxed">${item.doomsdayConnection}</p>
+        </div>
+
+        <!-- Connected Multiverse Nodes -->
+        ${
+          connectedNodes.length > 0
+            ? `
+            <div class="mt-5">
+              <h4 class="text-xs font-display uppercase tracking-wider text-cyan-400 mb-2">
+                <i class="fa-solid fa-link mr-1.5"></i>Connected Multiverse Nexus Nodes (Click to Jump)
+              </h4>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                ${connectedNodes
+                  .map(
+                    (node) => `
+                    <button
+                      onclick="openDetailModal('${node.id}')"
+                      class="text-left p-2.5 rounded-xl bg-cosmos-950 hover:bg-cosmos-800 border border-slate-800 hover:border-cyan-500/50 transition-all flex items-center justify-between gap-2"
+                    >
+                      <div class="min-w-0">
+                        <div class="text-xs font-bold text-white truncate">${node.title}</div>
+                        <div class="text-[10px] text-slate-400">${node.universe} • #${node.chronoOrder}</div>
+                      </div>
+                      <i class="fa-solid fa-arrow-up-right-from-square text-cyan-400 text-xs shrink-0"></i>
+                    </button>
+                  `
+                  )
+                  .join('')}
+              </div>
+            </div>
+          `
+            : ''
+        }
+      `;
+
+      const modal = document.getElementById('detail-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeDetailModal() {
+      const modal = document.getElementById('detail-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    /**
+     * ============================================================================
+     * EVENT LISTENERS & INITIALIZATION
+     * ============================================================================
+     */
+    window.addEventListener('DOMContentLoaded', () => {
+      loadProgress();
+      updateProgressUI();
+      renderUniversePills();
+      renderTimeline();
+
+      // View Mode Switchers (Phase & Universe | In-Universe Chronology | Release Date Order)
+      const phaseBtn = document.getElementById('view-phase-btn');
+      const chronoBtn = document.getElementById('view-chrono-btn');
+      const releaseBtn = document.getElementById('view-release-btn');
+
+      function setViewMode(mode) {
+        state.viewMode = mode;
+        const activeClasses = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-amber-500 text-cosmos-950 shadow-md';
+        const inactiveClasses = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition-all';
+
+        phaseBtn.className = mode === 'phase' ? activeClasses : inactiveClasses;
+        chronoBtn.className = mode === 'chrono' ? activeClasses : inactiveClasses;
+        releaseBtn.className = mode === 'release' ? activeClasses : inactiveClasses;
+        renderTimeline();
+      }
+
+      phaseBtn.addEventListener('click', () => setViewMode('phase'));
+      chronoBtn.addEventListener('click', () => setViewMode('chrono'));
+      releaseBtn.addEventListener('click', () => setViewMode('release'));
+
+      // Doomsday Essential Toggle
+      document.getElementById('doomsday-toggle-btn').addEventListener('click', () => {
+        toggleDoomsdayFilter();
+      });
+
+      // Convergence Map Show/Hide
+      const mapBanner = document.getElementById('convergence-banner');
+      document.getElementById('toggle-map-btn').addEventListener('click', () => {
+        mapBanner.classList.toggle('hidden');
+      });
+      document.getElementById('close-map-btn').addEventListener('click', () => {
+        mapBanner.classList.add('hidden');
+      });
+
+      // Search Input & Clear
+      const searchInput = document.getElementById('search-input');
+      const clearSearchBtn = document.getElementById('clear-search-btn');
+
+      searchInput.addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        clearSearchBtn.classList.toggle('hidden', !state.searchQuery);
+        renderTimeline();
+      });
+
+      clearSearchBtn.addEventListener('click', () => {
+        state.searchQuery = '';
+        searchInput.value = '';
+        clearSearchBtn.classList.add('hidden');
+        renderTimeline();
+      });
+
+      // Expand / Collapse All Phases
+      document.getElementById('expand-all-btn').addEventListener('click', () => {
+        state.collapsedPhases.clear();
+        renderTimeline();
+      });
+
+      document.getElementById('collapse-all-btn').addEventListener('click', () => {
+        PHASE_GROUPS.forEach((g) => state.collapsedPhases.add(g.id));
+        renderTimeline();
+      });
+
+      // Reset Progress
+      document.getElementById('reset-progress-btn').addEventListener('click', () => {
+        if (state.watchedIds.size === 0) {
+          showToast('Progress tracker is already at 0%.', 'info');
+          return;
+        }
+        state.watchedIds.clear();
+        saveProgress();
+        renderTimeline();
+        showToast('TVA Watched Progress has been reset.', 'danger');
+      });
+
+      // Modal Close Handlers
+      document.getElementById('close-modal-btn').addEventListener('click', closeDetailModal);
+      document.getElementById('detail-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'detail-modal') closeDetailModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeDetailModal();
+      });
+    });
+  </script>
+</body>
+</html>
